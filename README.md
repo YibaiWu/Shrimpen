@@ -3,8 +3,7 @@
 <p align="center">虾鸡观察簿 · 十二只住在 Windows 窗沿上的桌面宠物</p>
 
 <p align="center">
-  <img src="docs/platform.svg" height="20" alt="Windows x64 · C# · .NET Framework 4.8">
-  <a href="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml"><img src="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml/badge.svg?branch=main" alt="Windows CI"></a>
+  <a href="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml" title="查看 Windows 自动构建和回归测试"><img src="docs/platform.svg" height="20" alt="Windows x64 · C# · .NET Framework 4.8"></a>
 </p>
 
 <p align="center">
@@ -47,7 +46,7 @@
 .\build\Shrimpen.exe  # 启动
 ```
 
-运行 `.\build.ps1 -Test` 可以重新编译并执行[回归测试](tests/)。[Windows 工作流](.github/workflows/windows.yml)在主分支和合并请求上运行同一套测试，发布标签还会检查程序版本号。
+运行 `.\build.ps1 -Test` 可以重新编译并执行[回归测试](tests/)。[Windows 自动构建](https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml)在主分支和合并请求上运行同一套测试，发布标签还会检查程序版本号。
 
 <details>
 <summary><b>实现细节</b> · 窗口跟随、动画缓存和键盘输入</summary>

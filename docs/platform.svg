@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="244" height="20" viewBox="0 0 244 20" role="img" aria-label="Windows x64, C# and .NET Framework 4.8">
-  <rect width="95" height="20" rx="4" fill="#255885"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="20" viewBox="0 0 274 20" role="img" aria-label="Windows x64, C# and .NET Framework 4.8">
+  <rect width="105" height="20" rx="4" fill="#255885"/>
   <path fill="#fff" d="M7 5h4.5v4.5H7zM12.5 5H17v4.5h-4.5zM7 10.5h4.5V15H7zM12.5 10.5H17V15h-4.5z"/>
-  <rect x="100" width="144" height="20" rx="4" fill="#495365"/>
+  <rect x="110" width="164" height="20" rx="4" fill="#495365"/>
   <g fill="#fff" font-family="Verdana,Arial,sans-serif" font-size="11">
-    <text x="22" y="14">Windows x64</text>
-    <text x="108" y="14">C# · .NET Framework 4.8</text>
+    <text x="23" y="14" textLength="73" lengthAdjust="spacingAndGlyphs">Windows x64</text>
+    <text x="121" y="14" textLength="142" lengthAdjust="spacingAndGlyphs">C# · .NET Framework 4.8</text>
   </g>
 </svg>

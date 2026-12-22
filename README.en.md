@@ -3,8 +3,7 @@
 <p align="center">Twelve little shrimp-chickens that perch on your Windows desktop.</p>
 
 <p align="center">
-  <img src="docs/platform.svg" height="20" alt="Windows x64 · C# · .NET Framework 4.8">
-  <a href="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml"><img src="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml/badge.svg?branch=main" alt="Windows CI"></a>
+  <a href="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml" title="View the Windows build and tests"><img src="docs/platform.svg" height="20" alt="Windows x64 · C# · .NET Framework 4.8"></a>
 </p>
 
 <p align="center">
@@ -23,10 +22,17 @@
 
 Run `Shrimpen.exe`. Pick a pet on the right page of the journal, then drag it out of the photo on the left. Click **跳上窗口** to make it hop onto a window. If it needs more headroom, move the window down a little.
 
-| Drag a pet out of the journal | Type a greeting |
-| :---: | :---: |
-| ![A mint-green Shrimpen leaves the photo, floats and returns](docs/album.gif) | ![An egg tart Shrimpen echoes letters and turns one into a chirp](docs/typing.gif) |
-| Browsing the journal only previews a pet. Drag it back into the book to put it away. | Letters pop up first. Occasionally one turns into a chirp. With sound on, Space and Enter each trigger a call. |
+<table>
+  <tr><th width="50%">Drag a pet out of the journal</th><th width="50%">Type a greeting</th></tr>
+  <tr>
+    <td align="center"><img src="docs/album.gif" width="100%" alt="A mint-green Shrimpen leaves the photo, floats and returns"></td>
+    <td align="center"><img src="docs/typing.gif" width="100%" alt="An egg tart Shrimpen echoes letters and turns one into a chirp"></td>
+  </tr>
+  <tr>
+    <td>Browsing the journal only previews a pet. Drag it back into the book to put it away.</td>
+    <td>Letters pop up first. Some turn into chirps. With sound on, Space and Enter each trigger a call.</td>
+  </tr>
+</table>
 
 Right-click a pet to adjust size or volume. Choose **无重力** to leave it where you drop it, or **漫游** to bring out a flock. With click-through on, hold <kbd>Alt</kbd> to grab a pet.
 
@@ -47,7 +53,7 @@ Open PowerShell 7 in the repository root on a Windows x64 desktop. The build use
 .\build\Shrimpen.exe  # Launch the app
 ```
 
-Run `.\build.ps1 -Test` to rebuild and run the [regression suite](tests/). The [Windows workflow](.github/workflows/windows.yml) runs the same tests on pushes to main and pull requests. Release tags are checked against the executable's product version.
+Run `.\build.ps1 -Test` to rebuild and run the [regression suite](tests/). The [Windows workflow](https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml) runs the same tests on pushes to main and pull requests. Release tags are checked against the executable's product version.
 
 <details>
 <summary><b>Implementation</b> · Window tracking, animation caching and keyboard input</summary>
