@@ -28,6 +28,12 @@ try {
     $app = Join-Path $out 'Shrimpen.exe'
     & $compiler @flags /target:winexe /win32icon:assets\shrimp.ico /out:build\Shrimpen.exe 'src\*.cs'
     if ($LASTEXITCODE -ne 0) { throw 'Application build failed.' }
+    $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($app)
+    if ($info.ProductName -ne 'Shrimpen' -or $info.ProductVersion -notmatch '^\d+\.\d+\.\d+$' -or
+        $info.FileVersion -ne "$($info.ProductVersion).0") {
+        throw 'The executable is missing its product information or has inconsistent versions.'
+    }
+    Write-Host "Shrimpen v$($info.ProductVersion) (Windows x64)"
     $check = Start-Process -FilePath $app -WindowStyle Hidden -ArgumentList '--self-test' -WorkingDirectory $out -Wait -PassThru
     if ($check.ExitCode -ne 0) { throw "Self-test failed ($($check.ExitCode))." }
     Write-Host 'Self-test passed for 12 birds and 6 calls.'

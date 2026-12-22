@@ -1,0 +1,33 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (x64)
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and run desktop regression tests
+        shell: pwsh
+        run: ./build.ps1 -Test
+      - name: Check the release tag against the binary
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $info = (Get-Item -LiteralPath ./build/Shrimpen.exe).VersionInfo
+          if ("v$($info.ProductVersion)" -cne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME does not match v$($info.ProductVersion)."
+          }
