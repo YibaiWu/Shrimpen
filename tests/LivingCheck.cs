@@ -114,8 +114,12 @@ internal sealed partial class PerchHost {
         Console.WriteLine("576 frames, all 12 kinds x 4 actions animate");
         CleanCache();panel.Tap("bird6");panel.SlidePercent(166);
         pref.Full=false;monitorCheck=Now+500;
-        panel.Location=new Point(field.Area.Left+86,field.Area.Top+40);
-        var target=new Point(field.Area.Right-205,field.Area.Top+380);
+        // The 150% test book is 1152 px wide. On a narrow runner desktop
+        // the old drop point fell inside the book, triggering a valid recall.
+        var target=new Point(field.Area.Right-205,field.Area.Top+Math.Min(380,field.Area.Height/2));
+        panel.Location=new Point(Math.Min(field.Area.Left+86,target.X-panel.Width-90),field.Area.Top+40);
+        Console.WriteLine("Drag fixture: desktop {0}, book {1}, drop {2}",field.Area.Size,panel.Bounds,target);
+        require(field.Area.Contains(target)&&!panel.CanReceive(target),"drop point must be on the desktop outside the journal");
         panel.TimeAt(0);panel.OnMouseAwayForTest();panel.Snap("diamond");panel.TimeAt(-1);
         panel.Grab(202,200,target,true);
         var b=pets[0].Bird;
