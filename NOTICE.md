@@ -2,19 +2,18 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-这是虾鸡观察簿的私人试用仓库。受邀者可以查看项目、运行程序、按 README 从源码构建和反馈问题。项目暂未采用开源许可证。需要公开发布、另行分发或在其他项目中使用代码或素材时，请先联系维护者核实相应授权。
+欢迎下载虾鸡观察簿、在自己的电脑上运行或从源码构建，并通过 [Issues](https://github.com/YibaiWu/Shrimpen/issues) 反馈问题。分享给朋友时，可以直接发[项目主页](https://github.com/YibaiWu/Shrimpen)。
 
-| 内容 | 来源与范围 |
+项目尚未采用开源许可证。如需另行分发或在其他项目中使用代码、角色或素材，请先联系维护者。
+
+| 内容 | 来源 |
 | --- | --- |
-| 程序与测试 | 仓库内的 C# 源码、Windows 构建脚本、回归测试及展示页代码。 |
-| 角色与图标 | 前十只虾鸡基于项目提供的单图与截图制作。部分原图的作者和再分发许可尚待确认，涉及头像、图标、动作帧以及含有这些角色的演示。 |
-| 生成图像 | 薄荷、爆米花、观察簿底图和场景使用了生成图像。 |
+| 程序与测试 | 仓库包含 C# 源码、Windows 构建脚本、回归测试和展示页代码。 |
+| 角色和场景 | 十二只虾鸡的原图均由项目作者使用生成式工具创作，随后制成头像、图标和动作帧。观察簿底图和场景也使用了生成图像。 |
 | 声音与演示 | 六种叫声和演示配乐由项目合成。动图与视频使用程序的绘制代码和预设动作，在模拟桌面中离屏渲染。 |
 
 ## Code and artwork
 
-This private preview is available to invited testers for evaluation, local builds and feedback. The project has no open-source license at present. Contact the maintainer before publishing, redistributing or reusing the code or artwork.
+You can download Shrimpen, run it locally, build it from source and [report issues](https://github.com/YibaiWu/Shrimpen/issues). To share the project, send a link to the [repository](https://github.com/YibaiWu/Shrimpen). No open-source license has been selected. Please contact the maintainer before redistributing the software or reusing its code or assets in other projects.
 
-The first ten pets are based on supplied images and screenshots. Attribution and redistribution rights remain unconfirmed for some of the original images. This also affects derived icons, portraits, animation frames and demos. The mint and popcorn pets, journal artwork and backgrounds use generated imagery.
-
-The project synthesizes its six calls and demo score. The GIFs and video use the app's renderer with scripted interactions on a simulated desktop.
+The project author generated the original images for all twelve pets and adapted them into portraits, icons and animation frames. The journal and scenery also use generated imagery. The project synthesizes the six calls and demo music. GIFs and videos use the app’s renderer with scripted interactions on a simulated desktop.

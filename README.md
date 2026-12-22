@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>下载 Windows 版</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.1 版本说明</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.2 版本说明</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42 秒演示</a> ·
   <a href="README.en.md">English</a>
 </p>

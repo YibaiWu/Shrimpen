@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>Download for Windows</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.1 release notes</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.2 release notes</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42-second demo</a> ·
   <a href="README.md">简体中文</a>
 </p>
