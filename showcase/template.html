@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>虾鸡观察簿 · Shrimpen</title>
+<style>
+:root{--paper:#fff9ec;--ink:#412c22;--muted:#77624e;--brick:#ba4025;--yellow:#ffcd59;--line:#dbc6a7;--blue:#295168}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:16px;color:var(--ink);text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+button,a{color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #348da6;outline-offset:4px}
+svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px,89%);margin:auto}
+main{overflow:clip}
+.cover{background:radial-gradient(ellipse at 82% 40%,#fbdf981f,transparent 55%),radial-gradient(#82512a15 .85px,transparent 1.1px) 0 0/15px 15px,#fff9ec;border-bottom:1px solid var(--line)}
+nav,.wordmark,.links,.actions,.button,.kicker,.category,.entry,.line,footer .wrap,.listen{display:flex;align-items:center}
+nav{height:84px;justify-content:space-between;border-bottom:1.5px solid #a785563b}
+.wordmark{font:italic bold 29px Georgia,serif;letter-spacing:-1.1px;gap:9px}
+.wordmark svg{width:48px;height:48px}
+.links{gap:32px;font-weight:600;font-size:15px}
+.links a:hover,footer a:hover{color:var(--brick)}
+.links .external{border-left:1px solid var(--line);padding-left:28px}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:6%;align-items:center;padding:62px 0 52px}
+.intro{padding-left:8px}
+.kicker{font-size:15px;font-weight:700;gap:12px;color:var(--brick);letter-spacing:2px}
+.kicker svg{height:21px;width:21px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(48px,6.32vw,82px);font-weight:900;line-height:1.22;letter-spacing:.015em;margin:20px 0 30px;position:relative;width:max-content;-webkit-text-stroke:.8px}
+h1 span{color:var(--brick)}
+h1 .lineart{position:absolute;width:63%;bottom:-10px;left:0;color:#f8b637;z-index:0;transform:rotate(-1deg)}
+h1 .rays{position:absolute;width:14%;right:-11%;top:-16%;color:#dc6031}
+.lead{line-height:1.85;font-size:clamp(16px,1.45vw,19px);color:#604736}
+.actions{gap:14px;margin:31px 0 18px;flex-wrap:wrap}
+.button{justify-content:center;gap:11px;border:1.6px solid #763623;padding:0 23px;height:53px;border-radius:14px;background:#fffef8;font-size:16px;font-weight:700;box-shadow:0 3px 0 #763623;transition:.2s transform}
+.button.primary{background:#bc4428;color:white}
+.button:hover{transform:translateY(-2px)}
+.button:active{transform:translateY(2px);box-shadow:none}
+.button svg{width:19px;height:19px}
+.note{font-size:13px;letter-spacing:.4px;color:var(--muted)}
+.photo-area{position:relative;padding:6px 5% 4px 2%}
+.photo{background:#fffefa;padding:15px 15px 0;position:relative;transform:rotate(3.2deg);border:1px solid #e9deca;box-shadow:0 14px 25px #714d2330,0 3px 4px #6f47291c;border-radius:4px}
+.photo:before{position:absolute;content:"";width:34%;height:37px;top:-14px;left:32%;transform:rotate(-8deg);background:repeating-linear-gradient(125deg,#ffe6a196 0 9px,#f9c853ad 9px 17px),#f8ce6296;clip-path:polygon(1% 0,100% 0,98% 16%,100% 35%,98% 56%,100% 66%,98% 75%,99% 100%,0 98%,2% 75%,0 69%,1% 52%,0 42%,2% 17%);z-index:2}
+.scene{width:100%;aspect-ratio:1.5;position:relative;display:block;background-size:204% 204%;overflow:hidden;isolation:isolate;cursor:pointer}
+.scene:after{content:"";position:absolute;left:31%;bottom:10%;width:38%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#422c21a1,transparent 68%);z-index:-1}
+#bird{display:block;margin:auto;width:65%;height:auto;position:absolute;bottom:6%;left:17.5%;filter:drop-shadow(1px 3px 1px #351c131c);pointer-events:none}
+.bubble{background:#fffbdf;font-size:18px;font-weight:bold;color:#a93b26;position:absolute;z-index:1;right:5%;top:14%;padding:6px 12px;border:2px solid;border-radius:19px;opacity:0}
+.bubble.call{animation:float 1.25s ease-out}
+@keyframes float{0%{opacity:0;translate:0 12px}18%,73%{opacity:1}100%{opacity:0;translate:0 -26px}}
+.caption{padding:15px 4px 19px;display:flex;align-items:center;gap:14px}
+.number{font:italic bold 16px Georgia,serif;white-space:nowrap;color:var(--brick)}
+#name{font-size:20px;font-weight:900}
+#description{margin:5px 0 0;color:var(--blue);font-size:14px}
+.listen{margin-left:auto;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid #ddb895;flex:none;color:var(--brick);background:#fff4d6}
+.listen:hover{background:#ffe2a2}
+.listen svg{width:21px;height:21px}
+.picker{padding:15px 0 45px}
+.line{justify-content:space-between;font-weight:700;gap:18px}
+.line:after{content:"";flex:1;border-top:1px dashed #ccb391}
+.line .note{order:1;font-weight:400}
+#birds{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:15px}
+.item{display:flex;flex-direction:column;align-items:center;padding:0 0 11px;border:1.5px solid transparent;border-radius:15px;font-size:14px;font-weight:600;color:#674933;position:relative}
+.item img{display:block;width:100%;max-width:86px;transition:transform .2s;filter:drop-shadow(0 3px 2px #6139121c)}
+.item:hover img{transform:translateY(-4px) rotate(-4deg)}
+.item[aria-pressed=true]{background:#fff1c9;border-color:#c78845;color:#a3321b;box-shadow:inset 0 0 0 3px #fff8e7}
+.item[aria-pressed=true]:after{content:"✓";background:#be482d;border-radius:50%;position:absolute;right:-3px;top:-4px;color:#fff;width:19px;height:19px;line-height:19px;font-size:12px}
+.how{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding:84px 0 76px}
+#album{width:100%;display:block;border-radius:3%;box-shadow:0 15px 20px -15px #8c5d3580}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;margin:9px 0 23px}
+.chapter{width:100%;text-align:left;display:flex;align-items:center;padding:16px 0;gap:20px;border-top:1px dashed var(--line)}
+.time,.label{line-height:1.5;color:var(--brick);font:600 14px Consolas,monospace;letter-spacing:1px}
+.chapter b{display:block;font-size:17px;margin-bottom:5px}
+.chapter small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
+.chapter svg{width:18px;height:18px;margin-left:auto;color:var(--brick)}
+.chapter:hover b{color:var(--brick)}
+.faq{padding:54px 0 65px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:7%}
+details{padding:20px 0;border-bottom:1px dashed var(--line)}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary:after{content:"+";font-size:20px;color:var(--brick)}
+details[open] summary:after{content:"−"}
+details p{color:#624932;line-height:1.8;margin:10px 20px 0 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{justify-content:space-between;padding:28px 0}
+dialog{width:min(94vw,1080px);max-height:94dvh;background:#fff9ec;border:0;border-radius:16px;padding:0;box-shadow:0 20px 72px #170e0e56;color:var(--ink)}
+dialog::backdrop{background:#22170ee0}
+dialog .line{padding:14px 20px}
+dialog .line:after{display:none}
+dialog button{padding:3px 10px;font-size:21px}
+video{display:block;width:100%;max-height:76dvh;background:#172731}
+@media(max-width:950px){
+.hero{gap:3%;padding:60px 0 36px}.intro{padding:0}.photo-area{padding-right:1%}.photo{padding:11px 11px 0}
+.actions{gap:10px}.button{padding:0 14px;font-size:14px;height:48px}
+#description{font-size:12px}.caption{padding:13px 0 16px;gap:9px}.number{font-size:13px}
+#birds{grid-template-columns:repeat(6,1fr)}.how{gap:4%;grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+nav{height:67px}.wordmark{font-size:23px;gap:5px}.wordmark svg{width:38px}
+.links{font-size:14px;gap:18px}.links .external{padding-left:0;border:0}.links .wide{display:none}
+.hero,.how,.faq{grid-template-columns:1fr;gap:0}.hero{padding:38px 0 24px}.intro{text-align:center}
+h1{margin:13px auto 23px;font-size:clamp(40px,11vw,65px);-webkit-text-stroke:.4px}
+.kicker,.actions{justify-content:center}.kicker{font-size:13px;gap:8px}.kicker svg{width:17px}
+.lead{font-size:15px;line-height:1.75}.actions{margin:19px 0 14px}.button{height:46px;padding:0 13px;gap:7px}
+.note{font-size:12px;letter-spacing:0}.photo-area{margin:40px auto 0;width:min(95%,470px);padding:0}.photo{transform:rotate(2deg)}
+#name{font-size:17px}.listen{width:33px;height:33px}.picker{padding:10px 0 34px}
+#birds{gap:5px;grid-template-columns:repeat(4,1fr)}.item{font-size:13px}.line{gap:10px}
+.how{padding:46px 0 36px;gap:34px}.faq{padding:32px 0 45px}h2{margin-bottom:14px}.chapter{gap:15px}
+footer .wrap{font-size:12px}.caption{padding:12px 1px}.number{font-size:12px}
+}
+@media(max-width:359px){.button{padding:0 9px;font-size:13px}.lead{font-size:14px}.number{display:none}.links{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.bubble.call{animation:none;opacity:1}}
+/* Static artwork for the repository README. */
+body.print nav,body.print .actions,body.print .note,body.print .listen,body.print .picker .line,body.print .item:after{display:none}
+body.print .hero{padding:46px 0 18px}
+body.print .kicker{font:italic bold 24px Georgia,serif;letter-spacing:.3px}
+body.print .picker{padding-bottom:24px}
+body.print .item[aria-pressed]{background:transparent;box-shadow:none;border-color:transparent;color:var(--ink)}
+body.print .item{font-size:17px}
+body.print .lead{font-size:22px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3ZM16.5 8C19 10 19 14 16.5 16M19 5C23 8 23 16 19 19"/></symbol>
+ <symbol id="logo" viewBox="0 0 56 56">
+  <g stroke-width="2.7" stroke="#482c22"><path fill="#ff8760" d="M17 23Q8 24 4 15L11 16 13 9Q20 12 19 22Z"/>
+  <path fill="#ffb454" d="M27 26C20 27 20 22 15 20C-1 30 11 47 27 46Q44 46 44 33Q47 10 35 15Q27 14 27 26Z"/>
+  <path d="M9 28L17 29M11 37L19 34M21 44L24 39M24 46L23 51L27 51M35 45L35 51L39 51"/>
+  <path fill="#f5623b" d="M28 16Q22 8 30 8Q32 0 36 7Q45 0 41 11Q50 9 44 18Q36 13 28 16Z"/>
+  <path fill="#ffda61" d="M27 24C30 13 43 12 45 24C47 34 37 42 25 39Q18 28 27 24Z"/>
+  <path fill="#fcac32" d="M44 22L52 26L44 29Z"/><circle cx="38.5" cy="22.5" r="2.25" fill="#43241c" stroke="none"/>
+  <path d="M33 26L36 27" stroke="#f47b48" stroke-width="3.5"/></g>
+ </symbol>
+</defs>
+</svg>
+<main>
+<section class="cover" id="top">
+<div class="wrap">
+<nav aria-label="主页导航">
+<a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Shrimpen</a>
+<div class="links">
+<a class="wide" href="#flock">虾鸡图鉴</a><a href="#how">玩法</a><a class="wide" href="#faq">常见问题</a>
+<a class="external" href="https://github.com/YibaiWu/Shrimpen" target="_blank" rel="noopener noreferrer">GitHub <svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a>
+</div></nav>
+<div class="hero">
+<div class="intro">
+<div class="kicker"><svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none;fill:currentColor"><path d="M1 4L10 2.8V11H1ZM12 2.5L23 1V11H12ZM1 13H10V21.2L1 20ZM12 13H23V23L12 21.5Z"/></svg>Windows 桌面宠物</div>
+<h1><span>虾鸡</span>观察簿<svg class="lineart" viewBox="0 0 245 18"><path d="M4 13Q75 0 237 9M28 16Q130 4 198 14" stroke-width="4.5"/></svg><svg class="rays" viewBox="0 0 54 48"><path d="M8 23L12 5M21 29L38 12M29 40L47 36" stroke-width="5"/></svg></h1>
+<p class="lead">从照片里拎一只虾鸡到桌面上。<br>它会沿着窗口散步，偶尔跟着你打字，<br>把几个字母偷偷换成「咕叽」。</p>
+<div class="actions">
+<button class="button primary" data-sec="0"><svg><use href="#play"/></svg>看 42 秒演示</button>
+<a class="button" href="https://github.com/YibaiWu/Shrimpen/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></svg>下载桌宠</a>
+</div>
+<p class="note">Windows 10 / 11 · x64 · 免安装 · 下载需仓库权限</p>
+</div>
+<div class="photo-area" id="photo">
+<div class="photo">
+<button class="scene" id="scene" aria-label="听听这只虾鸡的叫声"><img id="bird" alt="" draggable="false"><span class="bubble" id="call" aria-hidden="true">咕叽</span></button>
+<div class="caption" aria-live="polite">
+<span class="number" id="num">No. 001</span>
+<div><div id="name">原味虾鸡</div><div id="description">晒着晒着，就红了。</div></div>
+<button id="listen" class="listen" title="听听鸡叫" aria-label="听听鸡叫"><svg viewBox="0 0 24 24"><use href="#volume"/></svg></button>
+</div></div></div>
+</div>
+<div class="picker" id="flock">
+<div class="line"><span>十二只虾鸡</span><span class="note">点头像换一只，点照片听它叫</span></div>
+<div id="birds" role="group" aria-label="挑选虾鸡"></div>
+</div></div></section>
+<section class="how wrap" id="how">
+<img id="album" alt="实际运行的虾鸡观察簿，左页有可以拖出的白钻虾鸡，右页是图鉴与大小滑块">
+<div><span class="label">PLAY GUIDE</span><h2>从哪一页开始玩？</h2>
+<button class="chapter" data-sec="3"><span class="time">00:03</span><span><b>从观察簿里抓出来</b><small>按住照片里的虾鸡拖到桌面，玩够了再把它送回书里。</small></span><svg><use href="#play"/></svg></button>
+<button class="chapter" data-sec="16"><span class="time">00:16</span><span><b>让它搭一趟顺风车</b><small>慢慢挪动窗口，它会跟着走。拖得太快，它就掉回任务栏。</small></span><svg><use href="#play"/></svg></button>
+<button class="chapter" data-sec="24"><span class="time">00:24</span><span><b>把它放在你喜欢的位置</b><small>右键打开快捷设置，调大小、音量。开启无重力，就能把它留在半空。</small></span><svg><use href="#play"/></svg></button>
+<button class="chapter" data-sec="33"><span class="time">00:33</span><span><b>跟着键盘学舌</b><small>开启键盘跟随和鸡鸣。字母冒出头顶，按空格或回车，它就叫一声。</small></span><svg><use href="#play"/></svg></button>
+</div>
+</section>
+<section class="faq wrap" id="faq">
+<div><span class="label">FIELD NOTES</span><h2>养之前，先看看</h2></div>
+<div>
+<details><summary>在哪里下载？</summary><p>目前是私下试用版。有仓库权限的朋友可以登录 GitHub，点「下载桌宠」进入版本页，下载 Shrimpen.exe 后直接运行。如果你只收到了这本图鉴，请向分享人索取程序。这一页的图鉴、叫声和演示都能离线观看。</p></details>
+<details><summary>它会把我打的字显示出来吗？</summary><p>桌面键盘跟随默认关闭。开启后，其他应用里按下的英文字母可能出现在虾鸡头顶。程序不保存按键记录。部分应用的密码框无法准确识别，输入隐私内容、录屏或共享屏幕前，请先关闭键盘跟随。</p></details>
+<details><summary>我想让它安静一点。</summary><p>选择「安静」模式，关闭「轻声鸡鸣」。工作时还能开启鼠标穿透，按住 Alt 就能临时和它互动。托盘菜单可以暂时隐藏虾鸡。</p></details>
+<details><summary>关掉观察簿，虾鸡怎么还在？</summary><p>合上观察簿后，虾鸡还留在桌面。点击任务栏托盘里的小虾鸡可以重新打开观察簿，右键托盘图标选择「退出虾鸡桌宠」就能结束程序。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Shrimpen · Yibai Wu</span><a href="#top">回到图鉴 ↑</a></div></footer>
+<dialog id="player" aria-labelledby="filmTitle">
+<div class="line"><span id="filmTitle">虾鸡观察簿 · 桌宠演示</span><button aria-label="关闭视频" id="close">✕</button></div>
+<video controls playsinline preload="metadata" id="film" aria-label="虾鸡桌宠功能演示，含中文字幕"></video>
+</dialog>
+<script>
+'use strict'
+const data = /*BUNDLE*/null
+const find = id=>document.getElementById(id)
+const titles=['原味','白玉','蛋挞','可颂','薯条','冰晶','白钻','红钻','珠光','圣诞','薄荷','爆米花']
+const notes=['晒着晒着，就红了。','下过雪的早晨，差点没找到它。','趁它打盹，闻到了黄油味。','面包师傅也卷不出这样的尾巴。','尾巴上的薯条又少了一根。','它追着极光，在冰面上打滑。','一束光，照出满洞的星星。','远远看去，像一颗会跑的石榴籽。','往左一步，尾巴就换了个颜色。','它好像还在等第一场雪。','最热的午后，它只踩树荫。','电影一开场，它就蹦了起来。']
+const scene=find('scene'),film=find('film'),player=find('player'),call=find('call')
+find('album').src=data.album
+let current=0,tid,ctx,playing,callIndex=0
+const buttons=titles.map((t,i)=>{
+    const el=document.createElement('button')
+    el.className='item'
+    const img=new Image()
+    img.alt='';img.src=data.pictures[i]
+    el.append(img,t)
+    el.addEventListener('click',()=>{
+        select(i)
+        if(matchMedia('(max-width:760px)').matches && scene.getBoundingClientRect().top<0){
+            find('photo').scrollIntoView({block:'start'})
+        }
+    })
+    find('birds').append(el)
+    return el
+})
+function select(i){
+    current=i
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+    find('name').textContent=titles[i]+'虾鸡'
+    find('description').textContent=notes[i]
+    find('num').textContent='No. '+String(i+1).padStart(3,'0')
+    scene.style.backgroundImage='url('+data.scenes[Math.floor(i/4)]+')'
+    scene.style.backgroundPosition=(i%2?'99%':'1%')+' '+((i%4)>1?'99%':'1%')
+    find('bird').src=data.pictures[i]
+    scene.setAttribute('aria-label','听听'+titles[i]+'虾鸡的叫声')
+    call.classList.remove('call')
+}
+select(0)
+const packed=Uint8Array.from(atob(data.calls),c=>c.charCodeAt(0))
+const pcm=new DataView(packed.buffer),samples=[]
+for(let offset=0;offset<packed.byteLength;){
+    const bytes=pcm.getUint32(offset,true); offset+=4
+    const sample=Float32Array.from({length:bytes/2},(_,j)=>pcm.getInt16(offset+2*j,true)/32768)
+    samples.push(sample);offset+=bytes
+}
+async function chirp(){
+    const n=(current+callIndex++)%samples.length
+    call.textContent=['啾','咕','叽','啾啾','咕叽','啾'][n]
+    call.classList.remove('call');void call.offsetWidth;call.classList.add('call')
+    clearTimeout(tid);tid=setTimeout(()=>call.classList.remove('call'),1300)
+    ctx??=new AudioContext()
+    if(ctx.state==='suspended')await ctx.resume()
+    if(playing)playing.stop()
+    const buf=ctx.createBuffer(1,samples[n].length,22050)
+    buf.copyToChannel(samples[n],0)
+    playing=ctx.createBufferSource()
+    playing.buffer=buf;playing.connect(ctx.destination);playing.start()
+}
+scene.onclick=find('listen').onclick=chirp
+find('birds').onkeydown=e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+    e.preventDefault()
+    select((current+(e.key==='ArrowRight'?1:11))%12)
+    buttons[current].focus()
+}
+for(const el of document.querySelectorAll('[data-sec]'))el.onclick=()=>{
+    player.showModal()
+    if(!film.hasAttribute('src'))film.src=data.video
+    film.currentTime=Number(el.dataset.sec)
+    film.play().catch(()=>{})
+}
+player.addEventListener('close',()=>film.pause())
+player.onclick=e=>{if(e.target===player)player.close()}
+find('close').onclick=()=>player.close()
+</script>
+</body></html>
