@@ -1,60 +1,62 @@
+<h1 align="center"><img src="docs/mark.svg" alt="" width="42" align="absmiddle"> Shrimpen</h1>
+
+<p align="center">虾鸡观察簿 · 十二只住在 Windows 窗沿上的桌面宠物</p>
+
 <p align="center">
-  <img src="docs/cover.png" alt="虾鸡观察簿 Shrimpen，十二只住在照片里的桌面宠物" width="100%">
+  <img src="docs/platform.svg" height="20" alt="Windows x64 · C# · .NET Framework 4.8">
+  <a href="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml"><img src="https://github.com/YibaiWu/Shrimpen/actions/workflows/windows.yml/badge.svg?branch=main" alt="Windows CI"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/download/v0.1.0/Shrimpen.exe"><b>下载 Windows 桌宠</b></a>　·　
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/download/v0.1.0/Shrimpen.html"><b>下载可试听的图鉴</b></a>　·　
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/download/v0.1.0/Shrimpen-Demo.mp4"><b>42 秒演示</b></a>　·　
-  <a href="https://github.com/YibaiWu/Shrimpen/archive/refs/tags/v0.1.0.zip">源码 ZIP</a>
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>下载 Windows 版</strong></a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.1 版本说明</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42 秒演示</a> ·
+  <a href="README.en.md">English</a>
 </p>
-
-## 从照片里拎一只回家
-
-选一只喜欢的虾鸡，按住左页照片里的它，拖到桌面上。慢慢挪动它脚下的窗口，看看它能站多久。想收回去时，把它放回观察簿就好。
-
-第一次玩，建议先下载 **Shrimpen.html** 用浏览器打开。点头像能换场景，点照片能听叫声。下方四个时间点可以直接跳到对应的演示片段，离线也能看。
 
 <p align="center">
-  <img src="docs/album.png" width="850" alt="观察簿里的白钻虾鸡，以及图鉴、设置、学舌和大小滑块">
+  <img src="docs/perch.gif" width="800" alt="原味虾鸡从任务栏跳上记事本，随窗口平移，加速后滑回任务栏">
+  <br><sub>慢慢拖动窗口，它会跟着走。突然加速，它就掉回任务栏了。</sub>
 </p>
 
-| 想做什么 | 怎么玩 |
-| --- | --- |
-| 让它安静陪着 | 选「安静」，虾鸡在任务栏附近活动。开启鼠标穿透后，按住 Alt 可以临时抓它。 |
-| 带几只出来散步 | 选「漫游」，挑好成员再应用。只翻图鉴不会把虾鸡放出来。 |
-| 把它留在屏幕一角 | 切到「无重力」，拖到喜欢的位置再松手。右键点虾鸡可以把大小调到 40% 至 400%。 |
-| 试试学舌 | 在「学舌」里试打几个字母。开启鸡鸣后，空格和回车各叫一声。鼠标和滚轮不会触发。 |
-| 收工 | 合上观察簿后桌宠仍在。左键点托盘图标重新打开，右键可以暂时隐藏、清理动画缓存或退出。 |
+## 第一次见面
 
-## 下载与运行
+下载并运行 `Shrimpen.exe`，在右页挑一只虾鸡，按住左页照片里的它，拖到桌面。点「跳上窗口」试试上面的动作。要是它跳不上去，先把窗口往下挪一点，给它留出站脚的地方。
 
-在 [版本页](https://github.com/YibaiWu/Shrimpen/releases/latest) 下载 `Shrimpen.exe`，双击运行。推荐 Windows 10 或 11 的 64 位版本，安装 .NET Framework 4.8。程序免安装，素材和叫声都包含在文件里。当前试用版没有数字签名，版本页提供了 SHA-256 校验值。
+| 从观察簿里拖出来 | 跟着键盘学舌 |
+| :---: | :---: |
+| ![薄荷虾鸡离开照片，在桌面悬停，再被送回书里](docs/album.gif) | ![蛋挞虾鸡头顶依次冒出字母，其中一个变成鸡语](docs/typing.gif) |
+| 翻页只会预览。把它拖回书里，就能收好。 | 字母先出现，偶尔变成鸡语。开启鸡鸣后，空格和回车各叫一声。 |
 
-**桌面键盘跟随和鸡鸣默认关闭。** 开启键盘跟随后，在其他应用里敲下的英文字母可能显示在虾鸡头顶。程序只在本机处理按键，不保存输入记录。部分应用的密码框可能识别不准，输入敏感内容、录屏或共享屏幕前请关闭键盘跟随。
+右键点虾鸡就能调大小和音量。「无重力」让它停在你放手的位置，「漫游」可以带几只一起出来。想安静工作时，开启鼠标穿透，按住 <kbd>Alt</kbd> 就能临时抓住它。
 
-退出后可以直接删除程序。要重置大小、位置和其他偏好，退出后删除 `%LOCALAPPDATA%\ShrimpenYard\quiet-v1.txt`。
+还不打算运行程序？下载[离线图鉴](https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.html)，用浏览器打开就能切换十二个场景、试听叫声，或按章节看演示。
 
-## 从源码运行
+## 运行与隐私
 
-在 Windows x64 交互式桌面中打开 PowerShell 7，进入仓库根目录。
+- **环境**　推荐 Windows 10 或 11 x64、.NET Framework 4.8。单文件免安装，界面为简体中文。当前试用版未签名，[版本页](https://github.com/YibaiWu/Shrimpen/releases/latest)提供 SHA-256 校验值。
+- **键盘跟随**　默认关闭，鸡鸣也默认关闭。打开跟随后，其他应用中按下的英文字母可能出现在虾鸡头顶。按键在本机处理，不写入日志。部分应用的密码框可能识别不准，输入敏感信息或共享屏幕前请先关闭跟随。
+- **退出与重置**　合上观察簿后，虾鸡仍在桌面。左键点托盘图标可以重新打开，右键可以退出。退出后删除程序即可卸载。要重置偏好，请删除 `%LOCALAPPDATA%\ShrimpenYard\quiet-v1.txt`。
+
+## 从源码构建
+
+在 Windows x64 桌面环境用 PowerShell 7 打开仓库根目录。构建脚本使用系统的 .NET Framework 编译器，将图像、动作和声音嵌入程序。
 
 ```powershell
-# 编译单文件程序，并自检十二只虾鸡和六种叫声
-.\build.ps1
-
-# 重新编译，并测试窗口跟随、拖拽、缩放、图鉴和键盘交互
-.\build.ps1 -Test
-
-# 启动刚刚编译的程序
-.\build\Shrimpen.exe
+.\build.ps1           # 编译并自检 12 只虾鸡和 6 种叫声
+.\build\Shrimpen.exe  # 启动
 ```
 
-- [src](src/) 包含 C#、Windows Forms 和原生透明窗口代码。
-- [assets](assets/) 包含动画包、观察簿、场景、头像和音效。编译使用系统自带的 .NET Framework 编译器，无需重新生成素材。
-- [tests](tests/) 包含交互回归测试和演示用的离屏绘制代码。测试输出留在 `build` 目录。
-- [showcase](showcase/) 包含展示页模板。安装 Node.js 20 以上版本和带 libwebp 的 FFmpeg，把版本页的演示视频保存到 `dist/Shrimpen-Demo.mp4`，执行 `node showcase/make.mjs` 即可生成 `dist/Shrimpen.html`。
+运行 `.\build.ps1 -Test` 可以重新编译并执行[回归测试](tests/)。[Windows 工作流](.github/workflows/windows.yml)在主分支和合并请求上运行同一套测试，发布标签还会检查程序版本号。
 
-## 素材说明
+<details>
+<summary><b>实现细节</b> · 窗口跟随、动画缓存和键盘输入</summary>
 
-角色以项目提供的照片和截图为参考制作，部分原图的作者和再分发授权还待核对。薄荷、爆米花、观察簿底图和场景使用生成图像。六种叫声与演示配乐由项目合成。演示使用程序离屏绘制和预设交互。当前版本用于私人试用和交流，公开发布前请先核实素材授权。
+- [Rails.cs](src/Rails.cs) 按窗口层叠顺序找出能落脚的边缘。[World.cs](src/World.cs) 累积短时间内的位移，决定虾鸡是跟着窗口走，还是失去平衡。测试在 30、60 和 120 Hz 下分别模拟拖动。
+- [PetHost.cs](src/PetHost.cs) 用独立的 Win32 分层窗口绘制每只虾鸡。[Actors.cs](src/Actors.cs) 按需解压 1,440 帧桌面动作和 576 帧观察簿动作，复用位图，避免同时加载整套动画。
+- [KeyCaps.cs](src/KeyCaps.cs) 负责桌面输入和密码框检查。[AirNotes.cs](src/AirNotes.cs) 最多保留六个字母气泡。[Repeat.cs](src/Repeat.cs) 单独控制叫声间隔，避免打字越快，声音越密。
+- [展示页](showcase/)使用 Node.js 20 或更新版本和支持 libwebp 的 FFmpeg。将演示视频放到 `dist/Shrimpen-Demo.mp4`，运行 `node showcase/make.mjs` 生成单文件图鉴。
+
+</details>
+
+[查看观察簿截图](docs/album.png) · [反馈问题](https://github.com/YibaiWu/Shrimpen/issues) · [代码与素材使用说明](NOTICE.md)

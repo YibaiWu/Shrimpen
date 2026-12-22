@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56" fill="none" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Shrimpen">
+  <g stroke-width="2.7" stroke="#482c22"><path fill="#ff8760" d="M17 23Q8 24 4 15L11 16 13 9Q20 12 19 22Z"/>
+  <path fill="#ffb454" d="M27 26C20 27 20 22 15 20C-1 30 11 47 27 46Q44 46 44 33Q47 10 35 15Q27 14 27 26Z"/>
+  <path d="M9 28L17 29M11 37L19 34M21 44L24 39M24 46L23 51L27 51M35 45L35 51L39 51"/>
+  <path fill="#f5623b" d="M28 16Q22 8 30 8Q32 0 36 7Q45 0 41 11Q50 9 44 18Q36 13 28 16Z"/>
+  <path fill="#ffda61" d="M27 24C30 13 43 12 45 24C47 34 37 42 25 39Q18 28 27 24Z"/>
+  <path fill="#fcac32" d="M44 22L52 26L44 29Z"/><circle cx="38.5" cy="22.5" r="2.25" fill="#43241c" stroke="none"/>
+  <path d="M33 26L36 27" stroke="#f47b48" stroke-width="3.5"/></g>
+</svg>
