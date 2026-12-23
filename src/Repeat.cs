@@ -65,7 +65,7 @@ internal sealed partial class PerchHost {
     int shown;
     double CallGap {get{return pref.Frequency==0?2.2:pref.Frequency==2?.8:1.25;}}
     bool CanRespond {get{return (pref.Chatter||pref.Sound)&&!Hidden&&!paused&&field.Held==null&&pets.Count>0;}}
-    static bool IsCall(Keys code){return code==Keys.Enter||code==Keys.Space;}
+    static bool IsCall(Keys code){return code==Keys.Enter||code==Keys.Space||code==Keys.Back;}
     // The book and the small practice window receive ordinary focused
     // WinForms keydowns. Bit 30 distinguishes a held key from a new press.
     bool Letter(Keys data,IntPtr flags){
@@ -82,12 +82,12 @@ internal sealed partial class PerchHost {
     }
     void Enqueue(char c,double at,bool desk=false){
         if(!CanRespond)return;
-        bool call=c==' '||c=='\r';
+        bool call=IsCall((Keys)c);
         bool first=at-typedAt>=BreakTime||voiceId<0;
         if(first)streak=0;
         typedAt=at;ending=true;litKey=desk?'\0':c;
         streak++;
-        SetReply(first,at,desk,call);
+        SetReply(at,desk,call);
         if(pref.Chatter){
             if(call)air.Call(at,c=='\r');
             else{
@@ -96,7 +96,7 @@ internal sealed partial class PerchHost {
                 shown=(shown+1)%36;
             }
         }
-        // Space and both Enter keys are deliberate calls. Only incidental
+        // Space, Enter and Backspace are deliberate calls. Only incidental
         // chirps during ordinary typing share the frequency limit.
         if(pref.Sound&&(call||at-lastCall>=CallGap&&at>=readyAt))PlayBird(at);
         if(!desk&&panel!=null)panel.KeyFlash();
@@ -132,23 +132,35 @@ internal sealed partial class PerchHost {
     void ResetSound(){
         if(reader!=null){reader.Dispose();reader=null;}
     }
-    void SetReply(bool first,double now,bool desk,bool call){
-        PerchSprite target=first&&air.Count==0?null:WindowFor(voiceId);
-        if(target==null){
-            if(panel!=null&&!roam)target=WindowFor(panel.AlbumId);
-            if(target==null&&Multi)target=WindowFor(lastActive);
-            if(target==null)target=pets[0];
-            if(roam)target=pets[voice.Next(Math.Min(3,pets.Count))];
-            if(panel==null&&!target.Visible)foreach(var other in pets)if(other.Visible){target=other;break;}
+    // Only members of the current desktop flock can lead. Changing photos,
+    // dragging another pet or changing the window z-order must not steal it.
+    void SyncSinger(){
+        int next=-1;
+        foreach(var b in field.Birds){
+            if(b.Id==pref.Lead)return;
+            if(next<0)next=b.Id;
         }
-        if(desk){
-            // When typing elsewhere the book may be open on an unrelated
-            // photo. Always prefer a bird the user can actually see.
-            var lastBird=WindowFor(lastActive);
-            if(lastBird!=null&&lastBird.Visible)target=lastBird;
-            else if(!target.Visible)foreach(var other in pets)if(other.Visible){target=other;break;}
-        }
-        int speaker=panel!=null&&!roam&&!(desk&&target.Visible)?panel.AlbumId:target.Bird.Id;
+        if(pref.Lead!=next){pref.Lead=next;lastCall=-90;}
+    }
+    void ChooseSinger(Chick bird){
+        if(!field.Birds.Contains(bird)||pref.Lead==bird.Id)return;
+        StopCaps();ClearVoice();
+        pref.Lead=bird.Id;lastCall=-90;
+        Save();Status();
+    }
+    PerchSprite VisibleSinger(){
+        var lead=WindowFor(pref.Lead);
+        if(lead!=null&&lead.Visible&&!Inside(lead.Bird))return lead;
+        // If a window temporarily covers the leader, let one visible bird
+        // respond without rewriting the user's choice.
+        foreach(var w in pets)if(w.Visible&&!Inside(w.Bird))return w;
+        return null;
+    }
+    void SetReply(double now,bool desk,bool call){
+        bool practice=!desk&&panel!=null&&!roam;
+        var target=practice?WindowFor(panel.AlbumId):VisibleSinger();
+        if(target==null)target=WindowFor(pref.Lead)??pets[0];
+        int speaker=practice?panel.AlbumId:target.Bird.Id;
         if(voiceId!=speaker)air.ClearNotes();
         saidAt=now;voiceId=speaker;
         if(call||now-nodAt>=.56){

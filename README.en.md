@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>Download for Windows</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.0 release notes</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.1 release notes</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42-second demo</a> ·
   <a href="README.md">简体中文</a>
 </p>
@@ -30,7 +30,7 @@ Run `Shrimpen.exe`. Pick a pet on the right page of the journal, then drag it ou
   </tr>
   <tr>
     <td>Browsing the journal only previews a pet. Drag it back into the book to put it away.</td>
-    <td>Letters pop up first. Some turn into chirps. With sound on, Space and Enter each trigger a call.</td>
+    <td>Letters pop up first. Some turn into chirps. With sound on, Space, Enter and Backspace each trigger a call.</td>
   </tr>
 </table>
 
@@ -43,6 +43,12 @@ To put one pet away, drag it back into the journal, click its empty photo or rig
 <img src="docs/flock.png" width="800" alt="The journal shows 12 of 12 pets lined up on a demo taskbar">
 
 Right-click a pet to adjust size or volume. Choose **无重力** to leave pets where you drop them, or **漫游** to select a group in advance. With click-through on, hold <kbd>Alt</kbd> to grab a pet.
+
+## Pick a lead singer
+
+Enable **桌面键盘跟随** and **轻声鸡鸣** in the journal’s **学舌** tab. The first desktop pet responds to your typing, even after others join. Right-click another pet and choose **让它领唱** to change singers. If you return the singer to the journal, a remaining pet takes over.
+
+You can adjust the interval between ordinary typing sounds. Backspace, Enter and Space each trigger an immediate call, once per press. Holding a key down won't repeat the call.
 
 You can also download the [offline field guide](https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.html) and open it in a browser. Switch between twelve scenes, hear the calls and watch individual chapters of the demo.
 

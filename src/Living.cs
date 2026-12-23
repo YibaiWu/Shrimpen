@@ -26,10 +26,9 @@ internal sealed partial class PerchHost{
         var w=WindowFor(b.Id);if(w==null)return;
         if(field.Held==b)field.Release();
         w.Unhook();w.Hide();
-        if(Floating){pref.Pinned&=~(1<<b.Id);Save();}
         field.Birds.Remove(b);home|=1<<b.Id;outNow&=~(1<<b.Id);
+        if(Floating){pref.Pinned&=~(1<<b.Id);Save();}
         if(Flock)RememberFlock();
-        if(lastActive==b.Id)lastActive=field.Birds.Count==0?-1:field.Birds[0].Id;
         w.ReleaseSurface();
         ClearVoice();
         if(!roam&&Playing)Play(false);
@@ -39,7 +38,6 @@ internal sealed partial class PerchHost{
     }
     void MouseReturned(Chick b,Point point){
         if(panel!=null&&panel.CanReceive(point)){Nest(b);return;}
-        if(Flock)lastActive=b.Id;
         if(Floating){DropPin(b);return;}
     }
     void Fetch(int id,Point pointer){
@@ -71,7 +69,7 @@ internal sealed partial class PerchHost{
         field.Bars=Rails.Read(field.Area,(int)(field.H*1.14),pid);
         field.Release();
         if(Flock){
-            lastActive=pref.Bird=b.Id;WindowFor(b.Id).SetThrough(Pass);
+            pref.Bird=b.Id;WindowFor(b.Id).SetThrough(Pass);
             RememberFlock();
         }
         Status();

@@ -87,7 +87,7 @@ internal sealed class CallMixer : IDisposable {
             foreach(var v in voices){
                 if(v.Wave==null&&gap==0){
                     byte[] call=Take(id);
-                    // Separate attacks even if Space and Enter arrived in one UI tick.
+                    // Keep deliberate calls distinct even within one UI tick.
                     if(call!=null){v.Start(call);gap=4;}
                 }
                 if(v.Wave!=null){v.Mix(sum);active=true;}

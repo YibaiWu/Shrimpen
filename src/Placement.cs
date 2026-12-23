@@ -9,7 +9,6 @@ internal sealed partial class PerchHost {
     static readonly string[] ModeNames={"安静","陪玩","放养","漫游","无重力"};
     int ModeIndex{get{return Floating?4:roam?3:Flock?2:Playing?1:0;}}
     bool unlock;
-    int lastActive=-1;
     void ConfigureFlock(){
         // Keep existing native windows (and their current ledges). An empty
         // journal still needs a lightweight target for a future photo drag.
@@ -47,7 +46,6 @@ internal sealed partial class PerchHost {
         }
     }
     void DropPin(Chick b){
-        lastActive=b.Id;
         field.Pin(b,b.X,b.Y);
         home&=~(1<<b.Id);outNow|=1<<b.Id;
         pref.Bird=b.Id;RecordPin(b);
@@ -63,7 +61,7 @@ internal sealed partial class PerchHost {
         }else if(pref.Pinned==0&&w!=null&&!Inside(w.Bird)){
             RecordPin(w.Bird);
         }
-        pref.Bird=id;lastActive=id;
+        pref.Bird=id;
         pref.Floating=true;roam=paused=unlock=playing=false;hideUntil=0;
         Reset();Save();
     }
@@ -73,7 +71,7 @@ internal sealed partial class PerchHost {
         foreach(var w in pets){
             w.Unhook();w.Hide();w.ReleaseSurface();
         }
-        field.Birds.Clear();outNow=0;home=4095;lastActive=-1;
+        field.Birds.Clear();outNow=0;home=4095;
         if(Floating)pref.Pinned=0;else pref.FlockBirds=0;
         Actors.Trim(0);Save();Status();
     }

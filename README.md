@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>下载 Windows 版</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.0 版本说明</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.1 版本说明</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42 秒演示</a> ·
   <a href="README.en.md">English</a>
 </p>
@@ -25,7 +25,7 @@
 | 从观察簿里拖出来 | 跟着键盘学舌 |
 | :---: | :---: |
 | ![薄荷虾鸡离开照片，在桌面悬停，再被送回书里](docs/album.gif) | ![蛋挞虾鸡头顶依次冒出字母，其中一个变成鸡语](docs/typing.gif) |
-| 翻页只会预览。把它拖回书里，就能收好。 | 字母先出现，偶尔变成鸡语。开启鸡鸣后，空格和回车各叫一声。 |
+| 翻页只会预览。把它拖回书里，就能收好。 | 字母先出现，偶尔变成鸡语。开启鸡鸣后，空格、回车和退格各叫一声。 |
 
 ## 多养几只
 
@@ -36,6 +36,12 @@
 <img src="docs/flock.png" width="800" alt="观察簿显示桌面 12 / 12，十二只虾鸡在演示桌面的任务栏上排成一行">
 
 右键点虾鸡就能调大小和音量。「无重力」让它们停在你放手的位置，「漫游」可以批量选好再上桌。想安静工作时，开启鼠标穿透，按住 <kbd>Alt</kbd> 就能临时抓住它。
+
+## 让谁领唱
+
+在「学舌」里开启「桌面键盘跟随」和「轻声鸡鸣」，桌面上的第一只虾鸡会跟着你打字。再拖出几只，也只有领唱的那只回应。想换一只，右键点它，选 **让它领唱**。领唱回到书里后，留下的虾鸡会接班。
+
+普通字母的叫声有间隔，可以右键调节。单独按下 <kbd>Backspace</kbd>、<kbd>Enter</kbd> 或 <kbd>Space</kbd> 都会立即叫一声，按住不放只算一次。
 
 还不打算运行程序？下载[离线图鉴](https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.html)，用浏览器打开就能切换十二个场景、试听叫声，或按章节看演示。
 

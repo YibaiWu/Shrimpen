@@ -85,7 +85,7 @@ internal sealed partial class PerchHost {
             using(var f2=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
             using(var c=new SolidBrush(Color.FromArgb(58,43,26))){
                 g.DrawRectangle(Pens.Sienna,1,1,298,64);
-                g.DrawString("A–Z  ·  空格 / 回车",f,c,12,11);
+                g.DrawString("A–Z  ·  空格 / 回车 / 退格",f,c,9,11);
                 g.DrawString("点别处或按 Esc 结束",f2,c,12,36);
                 if(owner.pref.Chatter&&owner.Speaking)owner.air.PaintTrail(g,owner.Now,219,61,.37f);
                 else g.DrawString("叽？",f,Brushes.Sienna,200,20);
@@ -119,13 +119,18 @@ internal sealed partial class PerchHost {
         }
         void VoicePage(){
             TextAt("跟我敲两下",417,81,262,35,22,ink,Face.Title,0);
-            TextAt("试试敲 HELLO，再按空格或回车叫一声。",417,111,316,25,15,muted,Face.Pen,0);
+            if(prefs.Lead>=0){
+                Badge("sound",586,98,20,-5);
+                TextAt(World.Names[prefs.Lead].Replace("虾鸡","")+"领唱",600,84,122,29,15,blue,Face.Pen,0,true);
+            }
+            TextAt("开启鸡鸣后，空格、回车、退格都能叫一声。",417,111,316,25,15,muted,Face.Pen,0);
             string[] rows={"QWERTYUIOP","ASDFGHJKL","ZXCVBNM"};
             for(int i=0;i<rows.Length;i++)for(int j=0;j<rows[i].Length;j++){
                 char ch=rows[i][j];float x=568-(rows[i].Length-1)*15+j*30;
                 DrawKey(ch,ch.ToString(),x,151+30*i,26);
             }
-            DrawKey(' ',"空格",527,242,119);DrawKey('\r',"回车",630,242,75);
+            DrawKey(' ',"空格",478,242,98);DrawKey('\r',"回车",569,242,75);
+            DrawKey('\b',"退格",661,242,99);
             Dash(424,269,286);
             Check("chatter","字母和鸡语气泡",291,prefs.Chatter,delegate{
                 prefs.Chatter=!prefs.Chatter;

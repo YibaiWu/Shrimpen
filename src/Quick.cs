@@ -99,10 +99,17 @@ internal sealed partial class PerchHost {
             Box(.65f,.65f,W-1.3f,H-1.3f,14,cream,Hex(0xBF9169),1.3f);
             Oval(40,34,24,24,Hex(0xFFE6A3));
             g.DrawImage(portrait,new Rectangle(13,6,54,54));
-            TextAt(World.Names[bird.Id],74,8,155,28,21,ink,Face.Title,0);
+            bool group=app.field.Birds.Count>1;
+            TextAt(World.Names[bird.Id],74,8,group?102:155,28,21,ink,Face.Title,0);
             string sub=app.Locked?"按住 Alt 可以拖动和右击":app.paused?"正在休息":"第 "+(bird.Id+1).ToString("00")+" 号  ·  "+new[]{"安静陪伴","陪你玩呢","放养中 · "+app.field.Birds.Count+" 只","自由漫游","悬在空中"}[Current];
             TextAt(sub,74,33,166,21,12,muted,Face.UI,0);
-            Tracks(207,23,29,.72f,Hex(0xE4BF86));Tracks(222,15,41,.51f,Hex(0xE4BF86));
+            if(group){
+                bool lead=p.Lead==bird.Id;
+                Box(176,10,71,24,12,lead?green:hot=="lead"?gold:Hex(0xFFE8A5));
+                TextAt(lead?"领唱中":"让它领唱",176,9,71,26,13,lead?cream:ink,Face.UI,1,true);
+            }else{
+                Tracks(207,23,29,.72f,Hex(0xE4BF86));Tracks(222,15,41,.51f,Hex(0xE4BF86));
+            }
             if(hot=="x")Oval(263,24,12,12,paper);
             Line(hot=="x"?rust:muted,1.9f,258,19,268,29);Line(hot=="x"?rust:muted,1.9f,258,29,268,19);
             Dash(17,64,254);
@@ -137,6 +144,7 @@ internal sealed partial class PerchHost {
         string Hit(Point pt){
             float x=pt.X/zoom,y=pt.Y/zoom;
             if(x<0||y<0||x>=W||y>=H)return "";
+            if(app.field.Birds.Count>1&&x>=174&&x<249&&y>=6&&y<37)return "lead";
             if(y<61)return x>240?"x":"collection";
             if(y>=65&&y<128)return ModeTags[(int)World.Clip((x-12)/53,0,4)];
             if(y>=130&&y<163)return x<80||x>=225?"normal":"size";
@@ -168,6 +176,7 @@ internal sealed partial class PerchHost {
         void Commit(){app.Save();app.Status();Invalidate();}
         void Fire(string id){
             if(id=="x"){Close();return;}
+            if(id=="lead"){app.ChooseSinger(bird);Invalidate();return;}
             if(id=="collection"){Close();app.OpenPanel();app.panel.LookAt(bird.Id,true);return;}
             if(id=="collect"){Close();app.Nest(bird);return;}
             int n=Array.IndexOf(ModeTags,id);

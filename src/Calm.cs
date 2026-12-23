@@ -40,6 +40,7 @@ internal sealed class Preferences{
     public int LegacySize{get{return Percent<116?0:Percent<149?1:2;}}
     public bool Full=true,Through=false,Climbing=true,Chatter=true,Rhythm=false,Sound=false;
     public bool Floating,FloatPass,DeskPass,Flock;
+    public int Lead=-1;
     public int FlockBirds;
     public int Volume=60,Frequency=1;
     public int Pinned;
@@ -79,6 +80,7 @@ internal sealed class Preferences{
                 if(key=="chatter"&&(n==0||n==1))p.Chatter=n==1;
                 if(key=="sound"&&(n==0||n==1))p.Sound=n==1;
                 if(key=="keycaps"&&(n==0||n==1))p.Rhythm=n==1;
+                if(key=="lead"&&n>=0&&n<12)p.Lead=n;
                 if(key=="party"&&n>0&&n<=4095)p.Party=n;
             }
         }catch(IOException){}catch(UnauthorizedAccessException){}
@@ -90,6 +92,7 @@ internal sealed class Preferences{
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var data=new List<string>{"floating="+(Floating?1:0),"floatthrough="+(FloatPass?1:0),"volume="+Volume,"frequency="+Frequency,"bird="+Bird,"size="+LegacySize,"scale="+Percent,"full="+(Full?1:0),"display="+Display,"party="+Party,"through="+(Through?1:0),"climbing="+(Climbing?1:0),"chatter="+(Chatter?1:0),"keycaps="+(Rhythm?1:0),"sound="+(Sound?1:0)};
             data.Add("deskthrough="+(DeskPass?1:0));
+            if(Lead>=0)data.Add("lead="+Lead);
             if(Flock)data.Add("flock="+FlockBirds);
             for(int i=0;i<12;i++)if((Pinned&(1<<i))!=0)data.Add("pin"+i+"="+Pins[i].X+","+Pins[i].Y);
             File.WriteAllLines(path,data);

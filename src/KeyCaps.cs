@@ -30,11 +30,11 @@ internal sealed partial class PerchHost {
     sealed class KeyEdges{
         uint held;
         public void Reset(){held=0;}
-        // Only the 26 keycap icons and the two intentional calls are eligible.
+        // Thirty held bits: A-Z, Space, two physical Enter keys and Backspace.
         // Each held bit is cleared on key-up, including the separate numpad Enter.
         public bool Press(uint type,int key,ushort flags,bool shortcut){
             if(type!=1)return false;
-            int bit=key>=65&&key<=90?key-65:key==32?26:key==13?27+((flags>>1)&1):-1;
+            int bit=key>=65&&key<=90?key-65:key==32?26:key==13?27+((flags>>1)&1):key==8?29:-1;
             if(bit<0)return false;
             uint mask=1u<<bit;
             if((flags&1)!=0){held&=~mask;return false;}
@@ -52,13 +52,9 @@ internal sealed partial class PerchHost {
         RegisterRawInputDevices(ref off,1,(uint)Marshal.SizeOf(typeof(Device)));
 #endif
     }
-    bool CapsRequested {get{return pref.Rhythm&&CanRespond&&!disposed&&quick==null&&!MenuOpen;}}
+    bool CapsRequested {get{return pref.Rhythm&&field.Birds.Count>0&&CanRespond&&!disposed&&quick==null&&!MenuOpen;}}
     void SyncCaps(){
-        PerchSprite pick=null;
-        if(CapsRequested){
-            if(capPet!=null&&capPet.Visible&&!Inside(capPet.Bird))return;
-            foreach(var pet in pets)if(pet.Visible&&!Inside(pet.Bird)){pick=pet;break;}
-        }
+        PerchSprite pick=CapsRequested?VisibleSinger():null;
         if(capPet==pick)return;
         StopCaps();
         if(pick==null)return;

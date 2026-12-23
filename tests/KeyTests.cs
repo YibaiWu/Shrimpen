@@ -22,7 +22,7 @@ internal sealed partial class PerchHost {
         need(System.Runtime.InteropServices.Marshal.SizeOf(typeof(Device))==16,"x64 input device size");
         for(int k=0;k<=255;k++){
             need(!key.Press(0,k,0,false)&&!key.Press(2,k,0,false),"mouse or HID routed");
-            bool allowed=k>=65&&k<=90||k==32||k==13;
+            bool allowed=k>=65&&k<=90||k==32||k==13||k==8;
             need(key.Press(1,k,0,false)==allowed,"wrong key accepted");
             need(!key.Press(1,k,0,false)&&!key.Press(1,k,1,false),"repeat or break made sound");
         }
@@ -40,12 +40,18 @@ internal sealed partial class PerchHost {
         need(sounds==3&&air.Count==1&&air.CallAt(Now)=="啾啾","enter during cooldown");
         controlledTime+=.02;panel.TestKey(Keys.B);
         need(sounds==3&&air.Count==2,"letter bypassed call cooldown");
-        pref.Sound=false;panel.TestKey(Keys.Enter);need(sounds==3,"mute bypass");
+        controlledTime+=.02;panel.TestKey(Keys.Back);
+        need(sounds==4&&litKey=='\b'&&air.Count==2&&air.CallAt(Now)=="咕叽","Backspace must call without emitting a control character");
+        panel.Refresh();panel.Snap("talk-backspace");
+        panel.HeldKey(Keys.Back);need(sounds==4,"held Backspace repeated");
+        controlledTime+=.02;panel.TestKey(Keys.Back);
+        need(sounds==5,"second press was throttled");
+        pref.Sound=false;panel.TestKey(Keys.Enter);panel.TestKey(Keys.Back);need(sounds==5,"mute bypass");
         ClearVoice();pref.Sound=true;pref.Chatter=false;
-        panel.TestKey(Keys.Space);panel.TestKey(Keys.Enter);
-        need(sounds==5&&!air.Alive(Now),"sound-only explicit calls");
+        panel.TestKey(Keys.Space);panel.TestKey(Keys.Enter);panel.TestKey(Keys.Back);
+        need(sounds==8&&!air.Alive(Now),"sound-only explicit calls");
         pref.Chatter=true;ClearVoice();demoClip=null;controlledTime=-1;
-        Console.WriteLine("Keycaps: A-Z, mouse/wheel/HID excluded, modifiers, repeat, both Enter keys, Space, mute and deliberate calls OK");
+        Console.WriteLine("Keycaps: A-Z, mouse/wheel/HID excluded, modifiers, repeat, both Enter keys, Space, Backspace, mute and deliberate calls OK");
     }
     public void RenderChapters(){
         pulse.Stop();

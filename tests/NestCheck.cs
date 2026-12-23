@@ -43,7 +43,7 @@ internal sealed partial class PerchHost {
         Tick(null,null);
         check(air.Visible&&voiceId==10,"desktop bubbles hidden");
         ClearVoice();check(!air.Visible&&air.Count==0,"stale notes");
-        lastActive=10;
+        ChooseSinger(mint);
         panel.Tap("bird2");Enqueue('Y',Now,true);controlledTime+=.08;Tick(null,null);
         check(panel.AlbumId==2&&air.Visible&&voiceId==10&&Inside(WindowFor(2).Bird),"background book stole chirp");
         controlledTime=-1;ClearVoice();panel.Tap("bird10");

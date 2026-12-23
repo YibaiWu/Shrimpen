@@ -9,5 +9,5 @@ using System.Reflection;
 
 internal static class ShrimpenVersion
 {
-    internal const string Current = "0.2.0";
+    internal const string Current = "0.2.1";
 }

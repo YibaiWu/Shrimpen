@@ -210,6 +210,7 @@ internal sealed partial class PerchHost : ApplicationContext{
         return Screen.PrimaryScreen;
     }
     void Save(){
+        SyncSinger();
 #if TESTQUIET
         skipSave=false;
 #else
@@ -217,6 +218,7 @@ internal sealed partial class PerchHost : ApplicationContext{
 #endif
     }
     void Status(){
+        SyncSinger();
         tray.Text=(Hidden?"虾鸡已隐藏":Floating?"虾鸡无重力":Flock?"放养中 · "+field.Birds.Count+" 只":Playing?"虾鸡陪玩中":roam?"虾鸡自由漫游":"虾鸡安静陪伴")+(pref.Rhythm?" · 键盘跟随已开":"")+" · 左键设置，右键快捷操作";
         if(panel!=null)panel.RefreshState();
     }
