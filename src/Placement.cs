@@ -3,8 +3,36 @@ using System.Drawing;
 using System.Windows.Forms;
 internal sealed partial class PerchHost {
     bool Floating{get{return pref.Floating;}}
+    bool Flock{get{return pref.Flock;}}
+    bool Multi{get{return Flock||Floating;}}
+    static readonly string[] ModeTags={"quiet","play","flock","roam","float"};
+    static readonly string[] ModeNames={"安静","陪玩","放养","漫游","无重力"};
+    int ModeIndex{get{return Floating?4:roam?3:Flock?2:Playing?1:0;}}
     bool unlock;
     int lastActive=-1;
+    void ConfigureFlock(){
+        // Keep existing native windows (and their current ledges). An empty
+        // journal still needs a lightweight target for a future photo drag.
+        field.Auto=false;field.Quiet=false;field.SpreadLandings=true;
+        if(pets.Count==0)Attach(new Chick(pref.Bird));
+        foreach(var w in pets)w.SetThrough(Pass);
+    }
+    void StartFlock(){
+        if(Hidden)HideFor(0);
+        if(Flock)return;
+        ClearVoice();CloseQuick();
+        pref.Floating=false;pref.Flock=true;roam=paused=playing=unlock=false;
+        field.Floating=false;
+        outNow=0;
+        foreach(var b in field.Birds)outNow|=1<<b.Id;
+        home=4095&~outNow;
+        pref.FlockBirds=outNow;
+        ConfigureFlock();last=Now;Save();Status();
+    }
+    void RememberFlock(){
+        pref.FlockBirds=outNow;
+        Save();
+    }
     void RecordPin(Chick b){
         Rectangle r=field.Area;
         pref.Pins[b.Id]=new Point((int)Math.Round(100000*(b.X-r.Left)/r.Width),(int)Math.Round(100000*(b.Y-r.Top)/r.Height));
@@ -29,7 +57,10 @@ internal sealed partial class PerchHost {
     void StartFloating(int id){
         if(Floating)return;
         var w=WindowFor(id);
-        if(pref.Pinned==0&&w!=null&&!Inside(w.Bird)){
+        if(Flock){
+            pref.Pinned=0;pref.Flock=false;
+            foreach(var b in field.Birds)RecordPin(b);
+        }else if(pref.Pinned==0&&w!=null&&!Inside(w.Bird)){
             RecordPin(w.Bird);
         }
         pref.Bird=id;lastActive=id;
@@ -37,12 +68,13 @@ internal sealed partial class PerchHost {
         Reset();Save();
     }
     void CollectAll(){
-        if(!Floating)return;
+        if(!Multi)return;
         ClearVoice();if(field.Held!=null)field.Release();
         foreach(var w in pets){
             w.Unhook();w.Hide();w.ReleaseSurface();
         }
-        field.Birds.Clear();outNow=pref.Pinned=0;home=4095;
+        field.Birds.Clear();outNow=0;home=4095;lastActive=-1;
+        if(Floating)pref.Pinned=0;else pref.FlockBirds=0;
         Actors.Trim(0);Save();Status();
     }
     void ToggleLock(){
@@ -72,7 +104,7 @@ internal sealed partial class PerchHost {
         foreach(var w in pets)if(w.ClickThrough!=through)w.SetThrough(through);
     }
     void SelectForDesk(int id){
-        if(Floating||roam||id==pref.Bird)return;
+        if(Multi||roam||id==pref.Bird)return;
         pref.Bird=id;home=outNow=0;playing=false;
         Reset();Save();
     }
@@ -101,23 +133,27 @@ internal sealed partial class PerchHost {
         }
         void TriggerPhoto(){
             int id=AlbumId;
-            if(app.Floating){
+            if(app.Multi){
                 if(app.Hidden){app.HideFor(0);return;}
                 if(Away(id))app.Nest(app.WindowFor(id).Bird);
-                else Tell("把我拖出去，松手就停好。");
+                else Tell(app.Flock?"拖到桌面，和伙伴一起玩。":"把我拖出去，松手就停好。");
                 return;
+            }
+            if(!app.roam&&app.outNow!=0&&id!=prefs.Bird){
+                Tell("拖出这只，就能一起放养。");return;
             }
             app.SelectForDesk(id);app.TouchPhoto();
         }
         void SetMode(int n){
             int id=app.roam?prefs.Bird:AlbumId;
             if(app.Hidden)app.HideFor(0);
-            if(n==3){app.StartFloating(id);pendingParty=-1;return;}
-            if(n==2){
+            if(n==2){app.StartFlock();pendingParty=-1;return;}
+            if(n==4){app.StartFloating(id);pendingParty=-1;return;}
+            if(n==3){
                 if(app.roam){SendGroup();return;}
                 pendingParty=-1;app.Mode(true);return;
             }
-            if(app.roam||app.Floating){prefs.Bird=id;app.Mode(false);app.Save();}
+            if(app.roam||app.Multi){prefs.Bird=id;app.Mode(false);app.Save();}
             pendingParty=-1;app.SelectForDesk(id);
             if(n==1)app.Play(true);
             else if(app.Playing)app.Play(false);
@@ -125,18 +161,16 @@ internal sealed partial class PerchHost {
         }
         void ModeStrip(){
             Dash(46,392,297);
-            string[] labels={"安静",app.Playing?"玩着呢":"陪玩","漫游","无重力"};
-            string[] ids={"quiet","play","roam","float"};
-            for(int j=0;j<4;j++){
-                int x=36+76*j,k=j;
-                bool on=(app.Floating?3:app.roam?2:app.Playing?1:0)==j;
-                string tag=ids[j];
-                int width=labels[j].Length==3?46:34;
-                if(on)Highlight(x+24,423,width);
-                if(hot==tag)Pencil(x+25,431,width,rust,1);
-                Badge(tag,x+13,418,23,j==0?-7:j==1?-9:1);
-                TextAt(labels[j],x+23,400,width+5,36,15,on||hot==tag?rust:ink,Face.Pen,1,on);
-                Target(tag,x,399,j==3?84:75,38,delegate{SetMode(k);});
+            for(int j=0;j<ModeTags.Length;j++){
+                int x=35+61*j,k=j;
+                bool on=app.ModeIndex==j;
+                string tag=ModeTags[j];
+                int width=ModeNames[j].Length==3?47:33;
+                if(on)Highlight(x+21,423,width);
+                if(hot==tag)Pencil(x+21,431,width,rust,1);
+                Badge(tag,x+11,418,21,j==0?-7:j==1?-9:1);
+                TextAt(ModeNames[j],x+17,400,width+10,36,14,on||hot==tag?rust:ink,Face.Pen,1,on);
+                Target(tag,x,399,j==4?73:60,38,delegate{SetMode(k);});
             }
             if(app.Hidden){
                 Link("show","恢复显示",105,441,176,36,delegate{app.HideFor(0);},true);

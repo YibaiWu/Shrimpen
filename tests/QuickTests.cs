@@ -4,14 +4,14 @@ using System.Drawing.Imaging;
 using System.Windows.Forms;
 internal sealed partial class PerchHost {
     sealed partial class QuickWindow{
-        public void Snap(){
+        public void Snap(string name="quick"){
             using(var b=new Bitmap(Width,Height,PixelFormat.Format32bppArgb)){
                 using(var dc=Graphics.FromImage(b)){
                     dc.SetClip(Region,System.Drawing.Drawing2D.CombineMode.Replace);
                     OnPaint(new PaintEventArgs(dc,ClientRectangle));
                     dc.ResetClip();
                 }
-                b.Save("quick.png",ImageFormat.Png);
+                b.Save(name+".png",ImageFormat.Png);
             }
         }
         public void Tap(int x,int y){
@@ -66,6 +66,6 @@ internal sealed partial class PerchHost {
             Console.WriteLine("24 popups: GDI {0} -> {1}, USER {2} -> {3}",gdi,g2,user,u2);
             need(g2<=gdi+2&&u2<=user+2,"popup resources");
         }
-        Console.WriteLine("Right-click popup OK: 4 corners, 4 modes, 3 sound gaps, both sliders, Alt, recall, journal and Esc");
+        Console.WriteLine("Right-click popup OK: 4 corners, 5 modes, 3 sound gaps, both sliders, Alt, recall, journal and Esc");
     }
 }

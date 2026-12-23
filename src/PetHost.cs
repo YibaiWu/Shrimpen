@@ -161,7 +161,7 @@ internal sealed partial class PerchHost : ApplicationContext{
     ContextMenuStrip menu;
     PanelWindow panel;
     bool MenuOpen{get{return menu!=null&&menu.Visible;}}
-    int Mask{get{return Floating?4095:roam?pref.Party:1<<pref.Bird;}}
+    int Mask{get{return Multi?4095:roam?pref.Party:1<<pref.Bird;}}
     readonly Preferences pref;
     readonly System.Threading.EventWaitHandle request;
     readonly List<Rail> noWindows=new List<Rail>();
@@ -181,7 +181,7 @@ internal sealed partial class PerchHost : ApplicationContext{
 #endif
     bool Hidden{get{return hideUntil>Now;}}
     bool Playing{get{return !roam&&playing;}}
-    bool Quiet{get{return !Floating&&!roam&&!Playing;}}
+    bool Quiet{get{return !Multi&&!roam&&!Playing;}}
     bool Pass{get{return Locked&&!unlock;}}
     public PerchHost(System.Threading.EventWaitHandle evt){
         request=evt;
@@ -217,13 +217,17 @@ internal sealed partial class PerchHost : ApplicationContext{
 #endif
     }
     void Status(){
-        tray.Text=(Hidden?"虾鸡已隐藏":Floating?"虾鸡无重力":Playing?"虾鸡陪玩中":roam?"虾鸡自由漫游":"虾鸡安静陪伴")+(pref.Rhythm?" · 键盘跟随已开":"")+" · 左键设置，右键快捷操作";
+        tray.Text=(Hidden?"虾鸡已隐藏":Floating?"虾鸡无重力":Flock?"放养中 · "+field.Birds.Count+" 只":Playing?"虾鸡陪玩中":roam?"虾鸡自由漫游":"虾鸡安静陪伴")+(pref.Rhythm?" · 键盘跟随已开":"")+" · 左键设置，右键快捷操作";
         if(panel!=null)panel.RefreshState();
     }
     void Vanish(){
         StopCaps();ClearVoice();
         foreach(var w in pets){if(w.Visible){w.Unhook();w.Hide();}w.ReleaseSurface();}
         Actors.Trim(0);Actors.Trim(Mask&~home);
+    }
+    void Attach(Chick chick){
+        var w=new PerchSprite(field,chick);
+        w.OpenOptions=OpenQuick;w.Released=MouseReturned;w.SetThrough(Pass);pets.Add(w);
     }
     void Reset(){
         StopCaps();CloseQuick();
@@ -233,22 +237,21 @@ internal sealed partial class PerchHost : ApplicationContext{
         monitor=Target();
         var rect=monitor.WorkingArea;
 #if TESTQUIET
-        if(Floating&&field!=null)rect=field.Area;else rect.Location=new Point(-18760,-14560);
+        if(Multi&&field!=null)rect=field.Area;else rect.Location=new Point(-18760,-14560);
 #endif
         double h=pref.HeightAt(monitor.Bounds.Height);
         field=new World(rect,h,Environment.TickCount){Auto=roam&&auto,Quiet=!roam};
-        if(Floating){home=4095&~pref.Pinned;outNow=pref.Pinned;}
-        field.Spawn(mask,roam?Rails.Read(rect,(int)Math.Ceiling(h*1.12),pid):noWindows);
-        foreach(var chick in field.Birds){
-            var w=new PerchSprite(field,chick);w.OpenOptions=OpenQuick;w.Released=MouseReturned;w.SetThrough(Pass);pets.Add(w);
-        }
+        if(Multi){outNow=Floating?pref.Pinned:pref.FlockBirds;home=4095&~outNow;}
+        field.Spawn(Flock?outNow:mask,roam?Rails.Read(rect,(int)Math.Ceiling(h*1.12),pid):noWindows);
+        foreach(var chick in field.Birds)Attach(chick);
+        if(Flock)ConfigureFlock();
         field.Birds.RemoveAll(Inside);
         if(Floating)RestorePins();
         last=Now;monitorCheck=last+1.25;
         Status();pulse.Interval=40;
     }
     void Mode(bool party){
-        if(Floating){pref.Floating=false;unlock=false;Save();}
+        if(Multi){pref.Floating=pref.Flock=false;unlock=false;Save();}
         home=outNow=0;roam=party;playing=false;hideUntil=0;paused=false;Reset();
     }
     void HideFor(double seconds){
@@ -257,7 +260,7 @@ internal sealed partial class PerchHost : ApplicationContext{
         pulse.Interval=40;last=Now;Status();
     }
     void Play(bool yes){
-        if(roam||Floating)Mode(false);
+        if(roam||Multi)Mode(false);
         if(yes){WakeAll();paused=false;hideUntil=0;}else outNow=0;
         playing=yes;
         if(yes&&field.Birds.Count>0){
@@ -374,9 +377,10 @@ internal sealed partial class PerchHost : ApplicationContext{
         if(!Hidden&&field.Birds.Count>0)menu.Items.Add(Item("快捷设置…",delegate{OpenQuick(field.Birds[0]);}));
         if(!Quiet)menu.Items.Add(Item("回到安静陪伴",delegate{Mode(false);}));
         if(!Playing)menu.Items.Add(Item("陪我玩",delegate{Play(true);}));
+        menu.Items.Add(Item("放养 · 想带几只就拖几只",delegate{StartFlock();OpenPanel();},Flock));
         menu.Items.Add(Item("无重力 · 拖到哪就停在哪",delegate{if(Floating)Mode(false);else StartFloating(pref.Bird);},Floating));
         menu.Items.Add(Item("鼠标穿透 · 按住 Alt 可互动",ToggleLock,Locked));
-        if(Floating)menu.Items.Add(Item("全部收回",CollectAll));
+        if(Multi)menu.Items.Add(Item("全部收回",CollectAll));
         menu.Items.Add(Item("键盘跟随 · 在桌面显示字母",ToggleRhythm,pref.Rhythm));
         menu.Items.Add(Item("轻声鸡鸣",ToggleChirps,pref.Sound));
         if(!Floating&&!Hidden&&field.Birds.Count>0){

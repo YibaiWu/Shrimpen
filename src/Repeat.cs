@@ -136,7 +136,7 @@ internal sealed partial class PerchHost {
         PerchSprite target=first&&air.Count==0?null:WindowFor(voiceId);
         if(target==null){
             if(panel!=null&&!roam)target=WindowFor(panel.AlbumId);
-            if(target==null&&Floating)target=WindowFor(lastActive);
+            if(target==null&&Multi)target=WindowFor(lastActive);
             if(target==null)target=pets[0];
             if(roam)target=pets[voice.Next(Math.Min(3,pets.Count))];
             if(panel==null&&!target.Visible)foreach(var other in pets)if(other.Visible){target=other;break;}

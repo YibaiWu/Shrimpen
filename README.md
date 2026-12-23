@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>下载 Windows 版</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.2 版本说明</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.0 版本说明</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42 秒演示</a> ·
   <a href="README.en.md">English</a>
 </p>
@@ -27,7 +27,15 @@
 | ![薄荷虾鸡离开照片，在桌面悬停，再被送回书里](docs/album.gif) | ![蛋挞虾鸡头顶依次冒出字母，其中一个变成鸡语](docs/typing.gif) |
 | 翻页只会预览。把它拖回书里，就能收好。 | 字母先出现，偶尔变成鸡语。开启鸡鸣后，空格和回车各叫一声。 |
 
-右键点虾鸡就能调大小和音量。「无重力」让它停在你放手的位置，「漫游」可以带几只一起出来。想安静工作时，开启鼠标穿透，按住 <kbd>Alt</kbd> 就能临时抓住它。
+## 多养几只
+
+在观察簿左页点 **放养**，从照片或右页头像里把喜欢的虾鸡逐只拖出来。陪玩时直接拖出第二只也会自动进入放养。每种各一只，最多十二只，头像旁的绿点表示它已经在桌面上。
+
+要收回某一只，把它拖回书里、点它的空照片，或右键选「收回」。点「全部收回」可以把桌面腾空。退出时留在放养模式，下次启动会记得哪些虾鸡在桌面上。
+
+<img src="docs/flock.png" width="800" alt="观察簿显示桌面 12 / 12，十二只虾鸡在演示桌面的任务栏上排成一行">
+
+右键点虾鸡就能调大小和音量。「无重力」让它们停在你放手的位置，「漫游」可以批量选好再上桌。想安静工作时，开启鼠标穿透，按住 <kbd>Alt</kbd> 就能临时抓住它。
 
 还不打算运行程序？下载[离线图鉴](https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.html)，用浏览器打开就能切换十二个场景、试听叫声，或按章节看演示。
 

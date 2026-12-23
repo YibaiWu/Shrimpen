@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.exe"><strong>Download for Windows</strong></a> ·
-  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.1.2 release notes</a> ·
+  <a href="https://github.com/YibaiWu/Shrimpen/releases/latest">v0.2.0 release notes</a> ·
   <a href="https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen-Demo.mp4">42-second demo</a> ·
   <a href="README.md">简体中文</a>
 </p>
@@ -34,7 +34,15 @@ Run `Shrimpen.exe`. Pick a pet on the right page of the journal, then drag it ou
   </tr>
 </table>
 
-Right-click a pet to adjust size or volume. Choose **无重力** to leave it where you drop it, or **漫游** to bring out a flock. With click-through on, hold <kbd>Alt</kbd> to grab a pet.
+## Build a flock
+
+Choose **放养** on the left page, then drag pets from the photo or the portrait grid. Dragging a second pet out during play also starts a flock. Each of the twelve pets can join once. A green dot marks each pet on the desktop.
+
+To put one pet away, drag it back into the journal, click its empty photo or right-click it and choose **收回**. Use **全部收回** to bring them all home. If you exit in flock mode, the app remembers your selection, including an empty desktop.
+
+<img src="docs/flock.png" width="800" alt="The journal shows 12 of 12 pets lined up on a demo taskbar">
+
+Right-click a pet to adjust size or volume. Choose **无重力** to leave pets where you drop them, or **漫游** to select a group in advance. With click-through on, hold <kbd>Alt</kbd> to grab a pet.
 
 You can also download the [offline field guide](https://github.com/YibaiWu/Shrimpen/releases/latest/download/Shrimpen.html) and open it in a browser. Switch between twelve scenes, hear the calls and watch individual chapters of the demo.
 

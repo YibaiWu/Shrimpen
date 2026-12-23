@@ -17,7 +17,7 @@ internal sealed class Chick{
 internal sealed class World{
     public Rectangle Area;
     public double H,Clock,Next;
-    public bool Auto=true,Quiet;
+    public bool Auto=true,Quiet,SpreadLandings;
     bool floating;
     public bool Floating{
         get{return floating;}
@@ -161,8 +161,33 @@ internal sealed class World{
         b.Set(Pose.Drop,1);Falls++;if(slip)Slips++;
         if(b==Held)Held=null;
     }
+    // Only move the newcomer. A crowded ledge may have less than one body
+    // width left, in which case favour the widest remaining gap.
+    void MakeRoom(Chick b,Rail bar){
+        double left,right;
+        if(!Space(bar,b.X,out left,out right))return;
+        var occupied=new List<double>();
+        foreach(var other in Birds)
+            if(other!=b&&other.Grounded&&other.On==b.On&&other.X>=left&&other.X<=right)
+                occupied.Add(other.X);
+        if(occupied.Count==0)return;
+        occupied.Sort();
+        double best=double.MaxValue,point=b.X,space=H*.85,room=-1,fallback=b.X;
+        for(int i=0;i<=occupied.Count;i++){
+            double lo=i==0?left:occupied[i-1]+space;
+            double hi=i==occupied.Count?right:occupied[i]-space;
+            if(lo<=hi){
+                double x=Clip(b.X,lo,hi),d=Math.Abs(x-b.X);
+                if(d<best){best=d;point=x;}
+            }
+            double gap=i==0?occupied[0]-left:i==occupied.Count?right-occupied[i-1]:(occupied[i]-occupied[i-1])*.5;
+            if(gap>room){room=gap;fallback=i==0?left:i==occupied.Count?right:occupied[i-1]+gap;}
+        }
+        b.X=best<double.MaxValue?point:fallback;
+    }
     void Land(Chick b,Rail bar){
         b.Y=bar==null?Floor:bar.Top;b.On=bar==null?IntPtr.Zero:bar.Id;
+        if(SpreadLandings)MakeRoom(b,bar);
         b.Home=b.X;
         b.Bounce=Clip(Math.Abs(b.Vy)*.009,H*.025,H*.16);
         b.Vx=b.Vy=b.Shock=b.Balance=b.Foot=0;b.Tilt*=.24;

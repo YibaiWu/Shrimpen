@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 internal sealed partial class PerchHost{
     // A bit in home means that pet is only in the book. A bit in outNow means
-    // its photo is empty. Neither is persisted as a permanent preference.
+    // its photo is empty. Multi-pet modes save membership after each drop.
     int home,outNow;
     bool Inside(Chick b){return (home&(1<<b.Id))!=0;}
     bool Outside(Chick b){return (outNow&(1<<b.Id))!=0;}
@@ -18,7 +18,7 @@ internal sealed partial class PerchHost{
         if(!field.Birds.Contains(b))field.Birds.Add(b);
     }
     void WakeAll(){
-        if(home==0)return;
+        if(Multi||home==0)return;
         foreach(var w in pets)Awake(w.Bird);
         Actors.Trim(Mask);Status();
     }
@@ -28,6 +28,8 @@ internal sealed partial class PerchHost{
         w.Unhook();w.Hide();
         if(Floating){pref.Pinned&=~(1<<b.Id);Save();}
         field.Birds.Remove(b);home|=1<<b.Id;outNow&=~(1<<b.Id);
+        if(Flock)RememberFlock();
+        if(lastActive==b.Id)lastActive=field.Birds.Count==0?-1:field.Birds[0].Id;
         w.ReleaseSurface();
         ClearVoice();
         if(!roam&&Playing)Play(false);
@@ -37,14 +39,21 @@ internal sealed partial class PerchHost{
     }
     void MouseReturned(Chick b,Point point){
         if(panel!=null&&panel.CanReceive(point)){Nest(b);return;}
+        if(Flock)lastActive=b.Id;
         if(Floating){DropPin(b);return;}
     }
     void Fetch(int id,Point pointer){
         if(Hidden)HideFor(0);
+        // A second deliberate drag extends the first session in place. A
+        // single click in the catalogue is still only a preview.
+        if(!Multi&&!roam&&id!=pref.Bird&&field.Birds.Count>0&&
+           (outNow!=0||Playing||pets[0].Visible))StartFlock();
+        if(!roam)SelectForDesk(id);
+        if(Flock&&WindowFor(id)==null)Attach(new Chick(id){X=pointer.X,Y=pointer.Y});
         var w=WindowFor(id);if(w==null)return;
         var b=w.Bird;
         Awake(b);paused=false;
-        if(!roam&&!Floating)Play(true);
+        if(!roam&&!Multi)Play(true);
         outNow|=1<<id;
         w.SetThrough(false);
         b.X=pointer.X;b.Y=pointer.Y+field.H*.49;b.Dir=1;
@@ -61,6 +70,10 @@ internal sealed partial class PerchHost{
         if(Floating){field.Release();DropPin(b);return;}
         field.Bars=Rails.Read(field.Area,(int)(field.H*1.14),pid);
         field.Release();
+        if(Flock){
+            lastActive=pref.Bird=b.Id;WindowFor(b.Id).SetThrough(Pass);
+            RememberFlock();
+        }
         Status();
     }
     void CleanCache(){
@@ -211,7 +224,7 @@ internal sealed partial class PerchHost{
                 if(Math.Abs(local.X-startDrag.X)+Math.Abs(local.Y-startDrag.Y)<Math.Max(7,scale*5))return false;
                 int id=candidate;
                 if(app.roam&&(app.Mask&(1<<id))==0){StageGroup(prefs.Party|(1<<id));SendGroup();}
-                if(!app.roam){browsing=id;app.SelectForDesk(id);}
+                if(!app.roam)browsing=id;
                 carrying=true;notice="";down=hot=key="";Cursor=Cursors.SizeAll;
                 app.Fetch(id,absolute);Invalidate();
             }else if(app.field.Held!=null)app.field.Move(absolute.X,absolute.Y,.016);

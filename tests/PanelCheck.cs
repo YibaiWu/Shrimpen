@@ -95,6 +95,7 @@ internal sealed partial class PerchHost{
         }
         Console.WriteLine("Panel taps, hit areas, all 12 birds, auto, pass, pause, snooze, close/reopen OK");
         TestOpen(1.5f);NestCheck();
+        FlockTests();
         if(Environment.GetEnvironmentVariable("FLOAT_DEMO")=="yes")FloatFilm();
         panel.Close();QuickTests();
         if(Environment.GetEnvironmentVariable("QUICK_DEMO")=="yes")QuickFilm();

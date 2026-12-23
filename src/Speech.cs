@@ -45,7 +45,7 @@ internal sealed partial class PerchHost {
     void Mini(){
         if(!pref.Chatter){pref.Chatter=true;Save();}
         if(Hidden)HideFor(0);
-        if(Floating){if(field.Birds.Count==0&&panel!=null){panel.Tell("先拖出一只虾鸡，再打开小窗。");return;}}
+        if(Multi){if(field.Birds.Count==0&&panel!=null){panel.Tell("先拖出一只虾鸡，再打开小窗。");return;}}
         else if(!roam)Play(true);else {WakeAll();paused=false;}
         if(pad==null||pad.IsDisposed){
             pad=new Pad(this);pad.FormClosed+=delegate{pad=null;ClearVoice();};

@@ -125,6 +125,13 @@ internal sealed partial class PerchHost {
                 path.AddBezier(26,12,19,19,11,22,4,22);path.CloseFigure();Sketch(path,butter,1.55f);
                 Oval(10,10,1.9f,1.4f,Color.White);Line(cherry,2,25,4,27,1);
                 Line(cherry,2,28,7,31,6);break;
+            case "flock":
+                Blob(21,13,9,9,butter,1.6f);Eye(24,11);
+                Shape(coral,27,12,32,14,27,16);
+                Blob(11,20,10,9,lemon,1.7f);Eye(14,18);
+                Shape(coral,18,18,23,20,18,22);
+                Oval(8,22,3,2,coral);Line(cherry,2,8,10,7,7,11,10,13,7);
+                break;
             case "roam":
                 Line(cocoa,1.5f,1,24,5,22);Line(cocoa,1.5f,6,29,10,26);
                 Shape(aqua,2,11,30,3,22,26,14,20,10,25,10,16);

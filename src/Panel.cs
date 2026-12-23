@@ -88,7 +88,8 @@ internal sealed partial class PerchHost {
         }
         void Ring(){
             app.SelectForDesk(AlbumId);
-            if(!app.Climb(null)){Tell("把窗口向下挪一点，给它留出落脚的位置");return;}
+            if(app.Flock&&!Away(AlbumId)){Tell("先把这只虾鸡拖到桌面上。");return;}
+            if(!app.Climb(app.Flock?app.WindowFor(AlbumId).Bird:null)){Tell("把窗口向下挪一点，给它留出落脚的位置");return;}
             Close();
         }
         void ScreenNext(){
@@ -252,10 +253,12 @@ internal sealed partial class PerchHost {
             if(app.paused)caption="正在歇脚，点照片继续漫游。";
             if(app.Playing&&id==prefs.Bird)caption="按住我，就能带我到处走。";
             if(hot=="photo")caption=app.roam?(app.paused?"点照片，继续漫游。":"可以拖出一只，或点照片暂停。"):"按住我，拖到桌面上吧。";
-            if(!app.Floating&&(app.home&(1<<id))!=0&&n==1)caption="我回来啦。再拖一次就出门。";
+            if(!app.Multi&&(app.home&(1<<id))!=0&&n==1)caption="我回来啦。再拖一次就出门。";
+            if(app.Flock&&!away)caption="把我拖出去，和伙伴一起玩。";
             if(away)caption="我在桌面上。点照片叫我回来。";
             if(app.Floating&&!away)caption="拖到哪里，就在哪里等你。";
             if(hot=="play")caption="我陪你玩，想歇了就点安静。";
+            if(hot=="flock")caption="想放几只，就从书里拖几只。";
             if(hot=="float")caption="松手就停住，也能放好几只。";
             if(carrying)caption="拖到书外松手，带我去玩吧。";
             if(app.Hidden)caption=double.IsInfinity(app.hideUntil)?"躲起来了，点照片叫它出来。":Math.Ceiling((app.hideUntil-app.Now)/60)+" 分钟后再出来。";
@@ -326,8 +329,15 @@ internal sealed partial class PerchHost {
                 Link("trio","默认三只",491,392,87,34,delegate{StageGroup(1|8|1024);},false);
                 Link("all",PartyChoice==4095?"留一只":"全选",579,392,59,34,delegate{StageGroup(PartyChoice==4095?1<<prefs.Bird:4095);},false);
                 Link("apply",pendingParty<0?"已上桌":"放上桌",642,392,81,34,SendGroup,pendingParty>=0);
+            }else if(app.Flock){
+                int count=app.field.Birds.Count;
+                Oval(423,409,4.5f,4.5f,Hex(0x378B83));
+                TextAt("桌面 "+count+" / 12",433,392,94,34,14,blue,Face.UI,0,true);
+                TextAt(app.Locked?"Alt 拖动":count==12?"都到齐啦":"逐只拖出",526,392,86,34,14,muted);
+                if(count>0)Link("collect","全部收回",613,392,107,34,app.CollectAll,false);
             }else{
                 string hint=Away(AlbumId)?"抓住桌上的虾鸡，拖回书里就能收好。":"按住照片里的虾鸡，拖到桌面上玩。";
+                if(!app.Floating&&app.outNow!=0)hint="再拖一只就能一起放养，绿点表示已上桌。";
                 if(app.Floating)hint=prefs.FloatPass?"按住 Alt 可以拖动，松开继续穿透。":"绿点表示已上桌。把虾鸡拖回书里就能收好。";
                 if(app.Hidden)hint="虾鸡已隐藏，点照片恢复显示。";
                 if(hot=="scale"||hot=="resetSize")hint="滚轮微调大小，点百分比恢复 100%。";
@@ -349,7 +359,7 @@ internal sealed partial class PerchHost {
         void PrefPage(){
             Check("full","全屏时隐藏",110,prefs.Full,delegate{prefs.Full=!prefs.Full;Store(false);});
             Dash(425,137,284);
-            Check("pass",app.Floating?"无重力时鼠标穿透":app.roam?"漫游穿透（按 Alt 互动）":"安静和陪玩时鼠标穿透",163,app.Locked,app.ToggleLock);
+            Check("pass",app.Floating?"无重力时鼠标穿透":app.roam?"漫游穿透（按 Alt 互动）":"安静、陪玩和放养时穿透",163,app.Locked,app.ToggleLock);
             Dash(425,190,284);
             Check("auto",app.roam?"自动跳上窗口":"漫游时自动跳窗",216,app.auto,delegate{
                 app.auto=!app.auto;app.field.Auto=app.roam&&app.auto;Store(false);

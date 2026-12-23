@@ -34,10 +34,8 @@ internal sealed partial class PerchHost {
         readonly Bitmap portrait;
         readonly float zoom;
         readonly Color green=Hex(0x368273),cream=Hex(0xFFFAEE);
-        readonly string[] icons={"quiet","play","roam","float"};
-        readonly string[] modes={"安静","陪玩","漫游","无重力"};
         readonly string[] levels={"偶尔","适中","活泼"};
-        int Current {get{return app.Floating?3:app.roam?2:app.Playing?1:0;}}
+        int Current {get{return app.ModeIndex;}}
         string pressed="";
         bool Sliding {get{return pressed=="volume"||pressed=="size";}}
         double resized=-90;
@@ -102,19 +100,19 @@ internal sealed partial class PerchHost {
             Oval(40,34,24,24,Hex(0xFFE6A3));
             g.DrawImage(portrait,new Rectangle(13,6,54,54));
             TextAt(World.Names[bird.Id],74,8,155,28,21,ink,Face.Title,0);
-            string sub=app.Locked?"按住 Alt 可以拖动和右击":app.paused?"正在休息":"第 "+(bird.Id+1).ToString("00")+" 号  ·  "+new[]{"安静陪伴","陪你玩呢","自由漫游","悬在空中"}[Current];
+            string sub=app.Locked?"按住 Alt 可以拖动和右击":app.paused?"正在休息":"第 "+(bird.Id+1).ToString("00")+" 号  ·  "+new[]{"安静陪伴","陪你玩呢","放养中 · "+app.field.Birds.Count+" 只","自由漫游","悬在空中"}[Current];
             TextAt(sub,74,33,166,21,12,muted,Face.UI,0);
             Tracks(207,23,29,.72f,Hex(0xE4BF86));Tracks(222,15,41,.51f,Hex(0xE4BF86));
             if(hot=="x")Oval(263,24,12,12,paper);
             Line(hot=="x"?rust:muted,1.9f,258,19,268,29);Line(hot=="x"?rust:muted,1.9f,258,29,268,19);
             Dash(17,64,254);
-            for(int i=0;i<4;i++){
-                int mid=45+i*66;bool selected=Current==i;
-                Badge(icons[i],mid,85,27,i==1?-9:i==2?5:0);
-                int n=i==3?46:33;
+            for(int i=0;i<ModeTags.Length;i++){
+                int mid=38+i*53;bool selected=Current==i;
+                Badge(ModeTags[i],mid,85,27,i==1?-9:i==3?5:0);
+                int n=i==4?46:33;
                 if(selected)Highlight(mid-n/2,113,n);
-                if(hot==icons[i])Pencil(mid-n/2,121,n,rust,1);
-                TextAt(modes[i],mid-32,96,64,26,14,selected?rust:ink,Face.UI,1,selected);
+                if(hot==ModeTags[i])Pencil(mid-n/2,121,n,rust,1);
+                TextAt(ModeNames[i],mid-26,96,52,26,14,selected?rust:ink,Face.UI,1,selected);
             }
             Dash(17,128,254);
             Slider(146,true);Slider(179,false);
@@ -140,7 +138,7 @@ internal sealed partial class PerchHost {
             float x=pt.X/zoom,y=pt.Y/zoom;
             if(x<0||y<0||x>=W||y>=H)return "";
             if(y<61)return x>240?"x":"collection";
-            if(y>=65&&y<128)return icons[(int)World.Clip((x-12)/66,0,3)];
+            if(y>=65&&y<128)return ModeTags[(int)World.Clip((x-12)/53,0,4)];
             if(y>=130&&y<163)return x<80||x>=225?"normal":"size";
             if(y>=163&&y<196)return x<80||x>=225?"mute":"volume";
             if(y>=196&&y<231&&x>=83)return "f"+(int)World.Clip((x-83)/63,0,2);
@@ -172,16 +170,17 @@ internal sealed partial class PerchHost {
             if(id=="x"){Close();return;}
             if(id=="collection"){Close();app.OpenPanel();app.panel.LookAt(bird.Id,true);return;}
             if(id=="collect"){Close();app.Nest(bird);return;}
-            int n=Array.IndexOf(icons,id);
+            int n=Array.IndexOf(ModeTags,id);
             if(n>=0){
                 Close();
                 if(n==Current){
                     app.paused=false;app.Status();return;
                 }
                 p.Bird=bird.Id;
-                if(n==3){
+                if(n==4){
                     app.RecordPin(bird);app.StartFloating(bird.Id);
-                }else if(n==2){
+                }else if(n==2)app.StartFlock();
+                else if(n==3){
                     p.Party|=1<<bird.Id;app.Mode(true);
                 }else{
                     app.Mode(false);if(n==1)app.Play(true);
